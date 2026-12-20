@@ -1,0 +1,690 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Room upsell guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Front office reference for selling room upgrades at a beach resort. Choose a guest\'s room number on the floor plan, or a category, to see photos, what to offer, the supplement to every higher category and a ready sales talk. Also has a price matrix and a guest preference guide. Clean corporate look in navy and teal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+/* Layout: dark header band with underline tabs; content on a cool neutral ground; white cards with hairline borders; one teal accent, gold kept for the eyebrow and active tab only. */
+:root{
+  --bg:#F2F4F5; --surface:#FFFFFF; --surface2:#ECEFF1; --hover:#F6F8F9; --ink:#14212B; --ink2:#566670; --line:#DCE1E4; --line2:#C5CDD2;
+  --teal:#1D6B68; --teal-ink:#FFFFFF; --teal-soft:#E2EFEE; --gold:#B09064; --sand:#E8ECEE;
+  --band:#101C26; --band-ink:#EEF2F4; --band-line:#22343F;
+  --p0:#E2EFEE; --p1:#C3DEDB; --p2:#86BDB7; --p3:#2C7A75;
+  --p0i:#14212B; --p1i:#14212B; --p2i:#0C1A20; --p3i:#FFFFFF; --p-ink:#14212B;
+  --warn:#8A5A14; --warn-bg:#F7EEDB; --warn-line:#E6D3A9;
+  --shadow:0 1px 2px rgba(16,28,38,.07),0 0 0 1px rgba(16,28,38,.015);
+  --head:'Inter Tight','Inter','Segoe UI',system-ui,sans-serif; --body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D161D; --surface:#16222B; --surface2:#1D2C37; --hover:#1A2832; --ink:#E9EEF1; --ink2:#9BACB6; --line:#263641; --line2:#34495A;
+  --teal:#5FB8B2; --teal-ink:#08171B; --teal-soft:#16363A; --gold:#C4A878; --sand:#22323D;
+  --band:#09121A; --band-ink:#E9EEF1; --band-line:#1E303C;
+  --p0:#173538; --p1:#1F4E50; --p2:#2F7F7A; --p3:#6CC3BC;
+  --p0i:#E9EEF1; --p1i:#E9EEF1; --p2i:#FFFFFF; --p3i:#08171B; --p-ink:#E9EEF1;
+  --warn:#E0B36A; --warn-bg:#3A3022; --warn-line:#5A4A2C;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D161D; --surface:#16222B; --surface2:#1D2C37; --hover:#1A2832; --ink:#E9EEF1; --ink2:#9BACB6; --line:#263641; --line2:#34495A;
+  --teal:#5FB8B2; --teal-ink:#08171B; --teal-soft:#16363A; --gold:#C4A878; --sand:#22323D;
+  --band:#09121A; --band-ink:#E9EEF1; --band-line:#1E303C;
+  --p0:#173538; --p1:#1F4E50; --p2:#2F7F7A; --p3:#6CC3BC;
+  --p0i:#E9EEF1; --p1i:#E9EEF1; --p2i:#FFFFFF; --p3i:#08171B; --p-ink:#E9EEF1;
+  --warn:#E0B36A; --warn-bg:#3A3022; --warn-line:#5A4A2C;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.012em}
+/* header */
+header{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));background:var(--band);color:var(--band-ink);padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:600 clamp(26px,4vw,34px)/1.12 var(--head);letter-spacing:-.02em;margin:10px 0 8px;text-wrap:balance}
+.sub{color:var(--band-ink);opacity:.72;max-width:64ch;margin:0 0 22px;font-size:14.5px}
+nav{display:flex;gap:2px;overflow-x:auto;border-top:1px solid var(--band-line)}
+nav button{font:500 13.5px var(--body);color:var(--band-ink);opacity:.68;background:none;border:0;padding:13px 16px 12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;letter-spacing:.005em}
+nav button[aria-selected="true"]{opacity:1;border-bottom-color:var(--gold);font-weight:600}
+nav button:hover{opacity:1}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{padding-block:28px 56px}
+.note{font-size:12.5px;color:var(--ink2);margin:20px 0 0;max-width:84ch}
+label.lbl{display:block;margin-bottom:8px}
+.lbl,.rail h2{font:600 11px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+/* finder */
+.finder{display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;align-items:start}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rail button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;font:500 13.5px var(--body)}
+.rail button:hover{border-color:var(--line2);background:var(--hover)}
+.rail button .c{font:600 12px var(--head);letter-spacing:.03em;color:var(--teal);min-width:48px}
+.rail button[aria-current="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.rail button[aria-current="true"] .c{color:var(--teal-ink)}
+.room{min-width:0;display:flex;flex-direction:column;gap:22px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rh h2{font:600 clamp(22px,3.2vw,28px)/1.15 var(--head);margin:0}
+.code{font:600 12px var(--head);letter-spacing:.05em;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:5px 10px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.gal{min-width:0}
+.hero{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;background:var(--surface2)}
+.thumbs{display:flex;gap:8px;margin-top:8px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;flex:1;min-width:0;opacity:.85}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current="true"]{border-color:var(--teal);opacity:1}
+.thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.nophoto{aspect-ratio:16/10;border-radius:8px;background:var(--surface2);display:grid;place-items:center;color:var(--ink2);font-size:13px;padding:16px;text-align:center;border:1px dashed var(--line2)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;box-shadow:var(--shadow)}
+.fact b{display:block;font:600 16px/1.3 var(--head);margin-top:3px}
+.fact span{font:600 10px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.adv{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.adv li::marker{color:var(--teal)}
+.guide{background:var(--band);color:var(--band-ink);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.guide .k{font:600 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+.guide p{margin:0}
+.guide .chk{font-size:12.5px;opacity:.78}
+.sec h3{font:600 18px var(--head);margin:0 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{font:500 13px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:6px 12px;cursor:pointer}
+.chip:hover{background:var(--hover)}
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:10px 14px;background:var(--surface2);white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.tw tbody tr:first-child td{border-top:0}
+.tw tbody tr:hover td{background:var(--hover)}
+td.cd{font:600 12.5px var(--head);letter-spacing:.03em;color:var(--teal);white-space:nowrap}
+.pr{display:inline-block;min-width:72px;text-align:center;font:600 14px var(--head);border-radius:5px;padding:4px 9px;font-variant-numeric:tabular-nums;color:var(--p-ink)}
+.b0{background:var(--p0);color:var(--p0i)}.b1{background:var(--p1);color:var(--p1i)}.b2{background:var(--p2);color:var(--p2i)}.b3{background:var(--p3);color:var(--p3i)}
+.gain{color:var(--ink2);min-width:200px}
+details{margin-top:4px}
+summary{cursor:pointer;font:600 13.5px var(--body);color:var(--teal);padding:6px 0}
+.empty{padding:16px;color:var(--ink2)}
+.rooms{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fl .fn{font:600 12px var(--body);color:var(--ink2);min-width:96px}
+.rn{font:600 12.5px var(--head);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--ink)}
+.rn:hover{border-color:var(--teal)}
+.rn.sel{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.rn.tw{border-style:dashed;color:var(--ink2)}
+.pick{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pick input,#rsearch{font:500 16px var(--body);width:100%;padding:12px 14px 12px 42px;border:1px solid var(--line2);border-radius:6px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237A8A94' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;color:var(--ink);box-shadow:var(--shadow)}
+#rsearch::placeholder{color:var(--ink2);opacity:.8}
+.pick input:focus-visible,#rsearch:focus-visible{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips .chip{padding:5px 11px;min-width:40px;text-align:center}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.rb{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.rb b{font:600 14px var(--head)}.rb small{font:600 10px var(--body);letter-spacing:.04em;color:var(--ink2)}
+.rb.t1{background:var(--p0)}.rb.t2{background:var(--p1)}.rb.t3{background:var(--p2)}.rb.t4{background:var(--p3)}
+.rb.t1 small,.rb.t1 b{color:var(--p0i)}.rb.t2 small,.rb.t2 b{color:var(--p1i)}.rb.t3 small,.rb.t3 b{color:var(--p2i)}.rb.t4 small,.rb.t4 b{color:var(--p3i)}
+.rb[aria-current="true"]{outline:3px solid var(--teal);outline-offset:1px}
+.rb:hover{border-color:var(--teal)}
+/* selected room summary + sub tabs */
+.sum{display:flex;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+.sum img{width:150px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;flex:none;background:var(--surface2)}
+.sp{all:unset;box-sizing:border-box;position:relative;flex:none;cursor:pointer;border-radius:6px;display:block;line-height:0}
+.sp:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sum.own .sp img{width:240px}
+.sp em{position:absolute;left:6px;bottom:6px;font:600 11px/1 var(--body);font-style:normal;background:var(--teal);color:var(--teal-ink);border-radius:4px;padding:4px 7px}
+.gcap{font-size:12.5px;color:var(--ink2);margin:6px 0 0}.gcap b{color:var(--teal)}
+.sum .nophoto{width:150px;aspect-ratio:16/10;flex:none;font-size:12px;padding:8px}
+.sum .t{min-width:0;display:flex;flex-direction:column;gap:7px}
+.sum h2{font:600 clamp(20px,3vw,25px)/1.15 var(--head);margin:0}
+.sum .eb{font:600 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.sum .cs{display:flex;gap:6px;flex-wrap:wrap}
+.sum .cs span{font-size:12.5px;background:var(--surface2);border-radius:5px;padding:3px 9px;color:var(--ink)}
+.sum .cs span b{font-weight:600}
+.sum .code{margin-left:auto;flex:none;align-self:flex-start}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line2);overflow-x:auto}
+.seg button{font:500 14px var(--body);background:none;border:0;border-bottom:2px solid transparent;color:var(--ink2);padding:11px 16px 10px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal);font-weight:600}
+.seg button small{font:600 11px var(--body);color:var(--teal);background:var(--teal-soft);border-radius:99px;padding:1px 7px;margin-left:6px}
+.pane{display:flex;flex-direction:column;gap:20px}
+/* guest sales talk */
+.exp{display:flex;flex-direction:column;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.exp .es{display:flex;flex-direction:column;gap:2px}
+.exp .es .k{font:600 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.exp .es p{margin:0;font-size:13.5px}
+.exp .es.sub p{font-size:12.5px;color:var(--ink2)}
+.exp .btn{align-self:flex-start}
+/* upsell cards */
+.upsell h3{font:600 20px var(--head);margin:0 0 4px}
+.how{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:s}
+.how li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 10px 9px 38px;position:relative;font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.how li b{color:var(--ink);font-weight:600}
+.how li::before{content:counter(s);position:absolute;left:10px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font:600 11px/20px var(--head);text-align:center}
+.mu{color:var(--ink2)}
+.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.uc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:11px;min-width:0;box-shadow:var(--shadow)}
+.uc .h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.uc .to{font:600 11.5px var(--head);letter-spacing:.06em;color:var(--teal)}
+.uc .nm{font:600 16px/1.25 var(--head);margin-top:3px}
+.uc .tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.uc .tag,.tag{font:600 9.5px var(--body);letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--ink2);border:1px solid var(--line2);border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:1px}
+.uc .tags .tag{margin:0}
+.tag.best{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.uc .pr{font-size:18px;flex:none;padding:5px 11px}
+.df{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-top:1px solid var(--line);padding-top:7px}
+.df span{color:var(--ink2)}.df b{font-weight:600;text-align:right}
+ul.gl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+ul.gl li::marker{color:var(--teal)}
+.uc ul{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.uc li.lose{color:var(--warn)}
+.uc li.lose::marker{color:var(--warn)}
+.say{background:var(--surface2);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.say .k{font:600 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.say p{margin:0;font-size:13px}
+.say .btn{align-self:flex-start}
+.uc .avail{margin-top:auto;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.uc .avail .rn{font-size:12px;padding:2px 7px}
+.uc .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.uc>.btn{align-self:flex-start}
+.btn{font:600 12px var(--body);background:var(--surface);color:var(--teal);border:1px solid var(--teal);border-radius:5px;padding:5px 11px;cursor:pointer}
+.btn:hover{background:var(--teal-soft)}
+.btn[aria-pressed="true"],.btn[aria-expanded="true"]{background:var(--teal);color:var(--teal-ink)}
+.warnbox{background:var(--warn-bg);color:var(--ink);border:1px solid var(--warn-line);border-radius:6px;padding:10px 14px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+/* floor plan */
+.bar{display:flex;flex-direction:column;gap:14px}
+.bar .top2{display:grid;grid-template-columns:minmax(0,360px);gap:16px;align-items:end}
+.plan{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px;box-shadow:var(--shadow)}
+.pf{min-width:max-content}.pf+.pf{margin-top:16px}
+.pl{position:sticky;left:0;font:600 12px var(--head);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px;width:max-content;background:var(--surface);padding-right:8px}
+.pg{display:grid;grid-template-columns:repeat(31,58px);gap:4px;min-width:max-content}
+.pt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:54px;padding:2px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.pt b{font:600 13.5px var(--head)}.pt small{font:600 10px var(--body);color:var(--ink2);white-space:nowrap}
+.pt.t1{background:var(--p0)}.pt.t2{background:var(--p1)}.pt.t3{background:var(--p2)}.pt.t4{background:var(--p3)}
+.pt.t1 b,.pt.t1 small{color:var(--p0i)}.pt.t2 b,.pt.t2 small{color:var(--p1i)}.pt.t3 b,.pt.t3 small{color:var(--p2i)}.pt.t4 b,.pt.t4 small{color:var(--p3i)}
+.pt.t1 small,.pt.t2 small,.pt.t3 small,.pt.t4 small{opacity:.85}
+.pt:hover{border-color:var(--ink)}
+.pt[aria-current="true"]{outline:3px solid var(--teal);outline-offset:1px;z-index:1}
+.pt.hl{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+.pt.dim{opacity:.32}
+.pt i{position:absolute;top:1px;right:3px;font:700 8px var(--body);font-style:normal;color:inherit;opacity:.75}
+.pt i.w{left:3px;right:auto;color:var(--warn);opacity:1;font-size:11px;top:-1px}
+.pb{display:grid;place-items:center;height:54px;border:1px dashed var(--line2);border-radius:6px;color:var(--ink2);font:600 12px var(--body);background:var(--surface2);text-align:center;padding:0 4px}
+.bld{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.bc:hover{border-color:var(--line2)}
+.bc:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bc img{display:block;width:100%;height:150px;object-fit:cover;background:var(--surface2)}
+.bc span{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px}
+.bc b{font:600 15px var(--head);color:var(--ink)}.bc small{font-size:12.5px;color:var(--ink2)}
+.bc[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.bc[aria-pressed="true"] b{color:var(--teal)}
+.pnote{font-size:12px;color:var(--ink2);margin:10px 0 0}
+.fmsg{font-size:13px;color:var(--ink2);margin:0}
+.rf{display:flex;flex-direction:column;gap:22px}
+.pick label.lbl{display:block;margin-bottom:6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.meta span{font-size:13px;color:var(--ink2)}.meta b{color:var(--ink)}
+td.n{text-align:center;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.g{display:none;color:var(--ink2);font-size:12.5px;margin-top:2px}
+/* matrix */
+.mx{font-size:13px}
+.mx td,.mx th{text-align:center;padding:9px 6px;border:1px solid var(--bg);font-variant-numeric:tabular-nums;border-top:1px solid var(--bg)}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;z-index:1}
+.mx thead th{background:var(--band);color:var(--band-ink);font:600 11px var(--head);letter-spacing:.05em;text-transform:none}
+.mx tbody th{background:var(--surface2);color:var(--ink);font:600 12.5px var(--head);letter-spacing:.02em;text-transform:none;border-right:1px solid var(--line2)}
+.mx td{font-weight:600;color:var(--p-ink)}
+.mx td.b0{color:var(--p0i)}.mx td.b1{color:var(--p1i)}.mx td.b2{color:var(--p2i)}.mx td.b3{color:var(--p3i)}
+.mx td.na{background:var(--surface2)}
+.mx tbody tr:hover th{box-shadow:inset 3px 0 0 var(--gold)}
+.mx td.k:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.legend i.b0{background:var(--p0)}.legend i.b1{background:var(--p1)}.legend i.b2{background:var(--p2)}.legend i.b3{background:var(--p3)}
+.keys{font-size:12.5px;color:var(--ink2);margin-top:14px;columns:2 320px;column-gap:28px}
+.keys div{break-inside:avoid;padding:2px 0}.keys b{color:var(--teal);font-family:var(--head);font-weight:600}
+.rc{white-space:nowrap;font-variant-numeric:tabular-nums}.rc small{color:var(--ink2);font-size:12px}
+@media (max-width:860px){
+  .finder{grid-template-columns:minmax(0,1fr);gap:20px}
+  .bar .top2{grid-template-columns:minmax(0,1fr)}
+  .sum{flex-wrap:wrap}.sum .sp,.sum .sp img,.sum.own .sp img,.sum .nophoto{width:100%}.sum .code{margin-left:0}
+  .rail ol{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .rail button{width:auto;white-space:nowrap}
+  .top{grid-template-columns:minmax(0,1fr)}
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){.gain{display:none}.g{display:block}td,th{padding:9px 8px}.pr{min-width:62px}}
+@media (max-width:520px){.bld{gap:8px}.bc img{height:84px}.bc span{padding:7px 9px 8px}.bc b{font-size:13.5px}.bc small{font-size:11.5px}.ups{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.room{animation:in .22s ease}@keyframes in{from{opacity:.5;transform:translateY(3px)}}}
+/* ===== Dashboard shell ===== */
+.sbox #rsearch{border:0;outline:0;box-shadow:none;background:none;padding:10px;min-height:0;border-radius:0;width:auto}
+.sbox #rsearch:focus{outline:0;box-shadow:none;border:0}
+.tabw td{white-space:nowrap}.tabw td:nth-child(3){white-space:normal;min-width:130px}
+.logg{grid-template-columns:minmax(0,1fr)!important}
+:root{--bg:#F3EFDC;--surface2:#EAE5CF;--hover:#FAF7EA;--line:#E2DCC2;--line2:#CFC8A8;--teal:#2F7468;--teal-soft:#DCEBE5;--gold:#D9BD6A;--rp:#EAE5CF;--side:#0F1B2D;--side-ink:#E8ECF1;--side-mut:#9AA7B7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rp:#16212C;--side:#0A121D}}
+:root[data-theme="dark"]{--rp:#16212C;--side:#0A121D}
+html,body{margin:0}
+body{padding:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr) 308px;min-height:100vh;border-top:3px solid var(--teal);background:var(--bg)}
+.side{background:var(--side);color:var(--side-ink);padding:22px 14px 22px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;align-self:start}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 6px}
+.mk{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--gold);color:#14212B;font:700 15px var(--head);letter-spacing:-.02em}
+.bt{display:flex;flex-direction:column;line-height:1.2}.bt b{font:600 15px var(--head)}.bt small{font-size:12px;color:var(--side-mut)}
+.side nav{display:flex;flex-direction:column;gap:4px;border:0;overflow:visible}
+.side nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:500 14px var(--body);color:var(--side-ink);opacity:1;background:none;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;white-space:normal}
+.side nav button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.side nav button:hover{background:rgba(255,255,255,.07)}
+.side nav button[aria-selected="true"]{background:var(--gold);color:#14212B;font-weight:600}
+.side nav button[aria-selected="true"] svg{opacity:1}
+.side nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sidefoot{margin:auto 6px 0;font-size:12px;color:var(--side-mut)}
+.center{min-width:0;padding:26px 28px 56px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);gap:6px 20px;align-items:end;margin-bottom:24px}
+.hello .eyebrow{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.top h1{font:700 30px/1.1 var(--head);letter-spacing:-.02em;color:var(--ink);margin:0}
+.sbox{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:4px 4px 4px 12px;box-shadow:var(--shadow)}
+.sbox svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 15px var(--body);color:var(--ink);padding:10px 10px;background-image:none}
+.sbox:focus-within{outline:2px solid var(--teal);outline-offset:1px}
+.sbox .go{background:var(--teal);color:#fff;border:0;border-radius:9px;font:600 14px var(--body);padding:10px 18px;cursor:pointer}
+.sbox .go:hover{filter:brightness(1.08)}
+.top .fmsg{grid-column:2;margin:0;min-height:0}
+.top .fmsg:empty{display:none}
+.rp{background:var(--rp);padding:26px max(18px,env(safe-area-inset-right,0px)) 40px 20px;border-left:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;align-self:start}
+.rp h2{font:700 17px var(--head);margin:0 0 4px}
+.rp .rsub{font-size:12.5px;color:var(--ink2);margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px;box-shadow:var(--shadow)}
+.tile b{display:block;font:700 26px/1.1 var(--head);letter-spacing:-.02em}
+.tile span{display:block;font-size:12px;color:var(--ink2);margin-top:3px}
+.tile.ok b{color:var(--teal)}
+.rp h3{font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:22px 0 8px}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.feed li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.feed li b{font-weight:600}.feed .mu{font-size:12px}
+.feed .none{color:var(--ink2);display:block}
+.rp .viewall{display:block;width:100%;margin-top:14px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px;font:600 14px var(--body);cursor:pointer}
+.rp .viewall:hover{filter:brightness(1.08)}
+.rp .loc{font-size:12px;color:var(--warn);margin:10px 0 0}
+.oc{display:flex;gap:6px;flex-wrap:wrap}
+.oc button,.chipo{font:500 13px var(--body);border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.oc button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.o{display:inline-block;font:600 12px var(--body);border-radius:999px;padding:3px 10px}
+.o.accepted{background:var(--teal-soft);color:var(--teal)}.o.declined{background:var(--surface2);color:var(--ink2)}.o.thinking{background:#F5E8C4;color:#6B5316}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .o.thinking{background:#3B3216;color:#E8D08A}}
+:root[data-theme="dark"] .o.thinking{background:#3B3216;color:#E8D08A}
+.uc .logbtn{align-self:flex-start;background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.sheet{position:fixed;inset:0;background:rgba(10,18,29,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.sheet[hidden]{display:none}
+.shc{background:var(--surface);color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.shc h2{font:700 19px var(--head);margin:0}
+.shc label{display:flex;flex-direction:column;gap:5px;font:600 13px var(--body)}
+.shc input,.shc textarea{font:400 15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:10px 11px}
+.shc textarea{min-height:64px;resize:vertical}
+.shc .shb{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.shc .pri{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.shc .sumline{background:var(--teal-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14212B;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+#toast.on{opacity:1}
+.logv{display:flex;flex-direction:column;gap:20px}
+.logh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logh h2{font:700 22px var(--head);margin:0}
+.logg{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.card h3{font:600 15px var(--head);margin:0 0 10px}
+.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lb li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lb li:last-child{border:0}.lb small{grid-column:1/-1;color:var(--ink2);font-size:12px}
+.rm{background:none;border:0;color:var(--ink2);cursor:pointer;font:500 12px var(--body);text-decoration:underline;padding:4px}
+.tabw{overflow-x:auto}
+.tabw table{width:100%;border-collapse:collapse;font-size:14px}
+.tabw th{text-align:left;font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tabw td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.elog{color:var(--ink2);padding:18px 4px}
+@media (max-width:1180px){
+ .app{grid-template-columns:236px minmax(0,1fr)}
+ .rp{grid-column:2;position:static;height:auto;border-left:0;border-top:1px solid var(--line);padding:22px 28px 32px}
+ .tiles{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;flex-direction:column;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+ .sidefoot{display:none}
+ .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
+ .side nav button{width:auto;white-space:nowrap;padding:9px 12px}
+ .center{padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+ .top{grid-template-columns:minmax(0,1fr)}.top .fmsg{grid-column:1}
+ .top h1{font-size:25px}
+ .rp{grid-column:1;padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+ .tiles{grid-template-columns:1fr 1fr}
+ .logg{grid-template-columns:minmax(0,1fr)}
+}
+</style><div class="app">
+<aside class="side">
+ <div class="brand"><span class="mk">SO/</span><span class="bt"><b>Ras Al Khaimah</b><small>Front office</small></span></div>
+ <nav role="tablist" aria-label="Sections">
+  <button role="tab" id="t-rooms" data-tab="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg><span>Find by room</span></button>
+  <button role="tab" id="t-finder" data-tab="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9M15 7h5v5"/></svg><span>Upgrade finder</span></button>
+  <button role="tab" id="t-matrix" data-tab="matrix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/></svg><span>Price matrix</span></button>
+  <button role="tab" id="t-prefs" data-tab="prefs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.500-7 10-7 10z"/></svg><span>Guest preferences</span></button>
+  <button role="tab" id="t-log" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>Upsell log</span></button>
+ </nav>
+ <p class="sidefoot">Supplements come from the Upgrade Matrix.</p>
+</aside>
+<div class="center">
+ <div class="top">
+  <div class="hello"><div class="eyebrow">Welcome back</div><h1>Room upsell guide</h1></div>
+  <form class="sbox" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><label class="sr" for="rsearch">Search by room number</label><input id="rsearch" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Search a room number, e.g. 0111"><button class="go" type="submit">Search</button></form>
+  <p class="fmsg" id="smsg" role="status"></p>
+ </div>
+ <main><div id="view"></div></main>
+</div>
+<aside class="rp" id="rp" aria-label="Today"></aside>
+</div>
+<div class="sheet" id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const D={"order":["KGA","KGAHF","KGC","KGB","SAB","SDB","SAC","SKAPS","SBE","SKBPS","SXA"],"short":{"KGA":"Collection Sea View","KGAHF":"Signature Panoramic Sea View","KGC":"Gallery Sea View + Terrace","KGB":"Gallery Sea View","SAB":"Collection Corner Suite","SDB":"1-Bed Collection Corner Suite","SAC":"1-Bed Atelier Suite","SKAPS":"Signature Private Pool + Beach","SBE":"Two-Bed Atelier Suite","SKBPS":"Aura Suite Private Pool + Beach","SXA":"Icon Suite"},"rooms":{"KGA":{"size":36,"st":"36 m\u00b2","cap":2,"beds":"King","f":[]},"KGAHF":{"size":40,"st":"38\u201342 m\u00b2","cap":2,"beds":"King","f":["pano","high"]},"KGC":{"size":38,"st":"38 m\u00b2","cap":2,"beds":"King","f":["terrace"]},"KGB":{"size":42,"st":"42 m\u00b2","cap":2,"beds":"King","f":[]},"SAB":{"size":57,"st":"57 m\u00b2","cap":3,"beds":"King + sofa-bed","f":["terrace","tub","sofa","corner","poolview"]},"SDB":{"size":100,"st":"100 m\u00b2","cap":4,"beds":"King + sofa-bed","f":["living","terrace","sofa","dining","poolview","onebed"]},"SAC":{"size":100,"st":"100 m\u00b2","cap":4,"beds":"King + sofa-bed","f":["living","terrace","sofa","dining","kitchenette","onebed"]},"SKAPS":{"size":45,"st":"45 m\u00b2","cap":2,"beds":"King","f":["pool","beach"]},"SBE":{"size":137,"st":"137 m\u00b2","cap":4,"beds":"King + twin + sofa-bed","f":["twobed","kitchenette","terrace","dining","sofa"]},"SKBPS":{"size":92,"st":"92 m\u00b2","cap":2,"beds":"King","f":["pool","beach","living","dining","corner"]},"SXA":{"size":159,"st":"159 m\u00b2","cap":4,"beds":"King + sofa-bed","f":["poolview","big_balcony","living","kitchenette","dining","minibar","sofa","high"]}},"rows":{"KGA":[{"code":"KGAHF","name":"Signature Panoramic Sea View","supp":100,"gain":"\u2248+4 m\u00b2 \u00b7 Panoramic sea view \u00b7 High floor"},{"code":"KGC","name":"Gallery Sea View + Terrace","supp":150,"gain":"+2 m\u00b2 \u00b7 Terrace + sun loungers"},{"code":"KGB","name":"Gallery Sea View","supp":200,"gain":"+6 m\u00b2 \u00b7 Largest standard room"},{"code":"SAB","name":"Collection Corner Suite","supp":500,"gain":"+21 m\u00b2 \u00b7 Sleeps 3 \u00b7 Terrace + sun loungers \u00b7 Sofa-bed"},{"code":"SDB","name":"1-Bed Collection Corner Suite","supp":600,"gain":"+64 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Sofa-bed"},{"code":"SAC","name":"1-Bed Atelier Suite","supp":600,"gain":"+64 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"},{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":700,"gain":"+9 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":1300,"gain":"+101 m\u00b2 \u00b7 Sleeps 4 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2600,"gain":"+56 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SXA","name":"Icon Suite","supp":4750,"gain":"+123 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"}],"KGAHF":[{"code":"KGC","name":"Gallery Sea View + Terrace","supp":50,"gain":"\u2248\u22122 m\u00b2 \u00b7 Terrace + sun loungers \u00b7 no panoramic view"},{"code":"KGB","name":"Gallery Sea View","supp":100,"gain":"\u2248+2 m\u00b2 \u00b7 no panoramic view \u00b7 Largest standard room"},{"code":"SAB","name":"Collection Corner Suite","supp":400,"gain":"\u2248+17 m\u00b2 \u00b7 Sleeps 3 \u00b7 Terrace + sun loungers \u00b7 Sofa-bed"},{"code":"SDB","name":"1-Bed Collection Corner Suite","supp":500,"gain":"\u2248+60 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Sofa-bed"},{"code":"SAC","name":"1-Bed Atelier Suite","supp":500,"gain":"\u2248+60 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"},{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":600,"gain":"\u2248+5 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":1200,"gain":"\u2248+97 m\u00b2 \u00b7 Sleeps 4 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2500,"gain":"\u2248+52 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SXA","name":"Icon Suite","supp":4650,"gain":"\u2248+119 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"}],"KGC":[{"code":"KGB","name":"Gallery Sea View","supp":50,"gain":"+4 m\u00b2 \u00b7 Largest standard room"},{"code":"SAB","name":"Collection Corner Suite","supp":350,"gain":"+19 m\u00b2 \u00b7 Sleeps 3 \u00b7 Sea-view bathtub \u00b7 Corner location"},{"code":"SDB","name":"1-Bed Collection Corner Suite","supp":450,"gain":"+62 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Sofa-bed"},{"code":"SAC","name":"1-Bed Atelier Suite","supp":450,"gain":"+62 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"},{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":550,"gain":"+7 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":1150,"gain":"+99 m\u00b2 \u00b7 Sleeps 4 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2450,"gain":"+54 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SXA","name":"Icon Suite","supp":4600,"gain":"+121 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"}],"KGB":[{"code":"SAB","name":"Collection Corner Suite","supp":300,"gain":"+15 m\u00b2 \u00b7 Sleeps 3 \u00b7 Terrace + sun loungers \u00b7 Sofa-bed"},{"code":"SDB","name":"1-Bed Collection Corner Suite","supp":400,"gain":"+58 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Sofa-bed"},{"code":"SAC","name":"1-Bed Atelier Suite","supp":400,"gain":"+58 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"},{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":500,"gain":"+3 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":1100,"gain":"+95 m\u00b2 \u00b7 Sleeps 4 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2400,"gain":"+50 m\u00b2 \u00b7 Private pool \u00b7 Direct beach access"},{"code":"SXA","name":"Icon Suite","supp":4550,"gain":"+117 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"}],"SAB":[{"code":"SDB","name":"1-Bed Collection Corner Suite","supp":100,"gain":"+43 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Dining table"},{"code":"SAC","name":"1-Bed Atelier Suite","supp":100,"gain":"+43 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"},{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":200,"gain":"\u221212 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":800,"gain":"+80 m\u00b2 \u00b7 Sleeps 4 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2100,"gain":"+35 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool \u00b7 Dining table"},{"code":"SXA","name":"Icon Suite","supp":4250,"gain":"+102 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"}],"SDB":[{"code":"SAC","name":"1-Bed Atelier Suite","supp":0,"gain":"Kitchenette"},{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":100,"gain":"\u221255 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":700,"gain":"+37 m\u00b2 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2000,"gain":"\u22128 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool \u00b7 Corner location"},{"code":"SXA","name":"Icon Suite","supp":4150,"gain":"+59 m\u00b2 \u00b7 Premium minibar + automation \u00b7 Kitchenette"}],"SAC":[{"code":"SKAPS","name":"Signature Private Pool + Beach","supp":100,"gain":"\u221255 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool"},{"code":"SBE","name":"Two-Bed Atelier Suite","supp":700,"gain":"+37 m\u00b2 \u00b7 Two bedrooms"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":2000,"gain":"\u22128 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool \u00b7 Corner location"},{"code":"SXA","name":"Icon Suite","supp":4150,"gain":"+59 m\u00b2 \u00b7 Premium minibar + automation \u00b7 High floor"}],"SKAPS":[{"code":"SBE","name":"Two-Bed Atelier Suite","supp":600,"gain":"+92 m\u00b2 \u00b7 Sleeps 4 \u00b7 Two bedrooms \u00b7 Kitchenette"},{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":1900,"gain":"+47 m\u00b2 \u00b7 Separate living room \u00b7 Corner location"},{"code":"SXA","name":"Icon Suite","supp":4050,"gain":"+114 m\u00b2 \u00b7 Sleeps 4 \u00b7 Separate living room \u00b7 Kitchenette"}],"SBE":[{"code":"SKBPS","name":"Aura Suite Private Pool + Beach","supp":1300,"gain":"\u221245 m\u00b2 \u00b7 Max 2 guests \u00b7 Private pool \u00b7 Corner location"},{"code":"SXA","name":"Icon Suite","supp":3450,"gain":"+22 m\u00b2 \u00b7 Separate living room \u00b7 Large balcony + loungers"}],"SKBPS":[{"code":"SXA","name":"Icon Suite","supp":2150,"gain":"+67 m\u00b2 \u00b7 Sleeps 4 \u00b7 Premium minibar + automation"}],"SXA":[]},"matrix":{"KGA":{"KGAHF":100,"KGC":150,"KGB":200,"SAB":500,"SDB":600,"SAC":600,"SKAPS":700,"SBE":1300,"SKBPS":2600,"SXA":4750},"KGAHF":{"KGC":50,"KGB":100,"SAB":400,"SDB":500,"SAC":500,"SKAPS":600,"SBE":1200,"SKBPS":2500,"SXA":4650},"KGC":{"KGB":50,"SAB":350,"SDB":450,"SAC":450,"SKAPS":550,"SBE":1150,"SKBPS":2450,"SXA":4600},"KGB":{"SAB":300,"SDB":400,"SAC":400,"SKAPS":500,"SBE":1100,"SKBPS":2400,"SXA":4550},"SAB":{"SDB":100,"SAC":100,"SKAPS":200,"SBE":800,"SKBPS":2100,"SXA":4250},"SDB":{"SAC":0,"SKAPS":100,"SBE":700,"SKBPS":2000,"SXA":4150},"SAC":{"SKAPS":100,"SBE":700,"SKBPS":2000,"SXA":4150},"SKAPS":{"SBE":600,"SKBPS":1900,"SXA":4050},"SBE":{"SKBPS":1300,"SXA":3450},"SKBPS":{"SXA":2150}},"inbound":{},"rc":{"KGA":{"adv":["Sea view","King-size bed","Balcony","Room location to be confirmed"],"pref":"Guests who want a sea view and a king bed with a balcony at the entry rate.","tip":"Lead with KGAHF (+100) for the panoramic view and higher floor, or KGC (+150) for a terrace with 2 sun loungers.","ver":"Confirm room location in OPERA. A twin version (TWA, 36 m\u00b2) also exists; it is not priced in the matrix.","img":3,"photos":["img/KGA_1.jpg","img/KGA_2.jpg","img/KGA_3.jpg"]},"KGAHF":{"adv":["Panoramic sea view","High-floor location","King-size bed","Balcony"],"pref":"Guests who ask for the best view or a higher floor.","tip":"Step to KGC (+50) if they would rather have a terrace, or KGB (+100) for more space.","ver":"Confirm exact floor and room location. A twin version (TWAHF) also exists; it is not priced in the matrix.","img":3,"photos":["img/KGAHF_1.jpg","img/KGAHF_2.jpg","img/KGAHF_3.jpg"]},"KGC":{"adv":["Sea view","Low-floor location","King-size bed","Terrace with 2 sun loungers"],"pref":"Guests who want outdoor space to sit out: a terrace with two sun loungers instead of a balcony.","tip":"The terrace is the key difference from balcony categories. KGB is only +50 more; SAB suites start at +350.","ver":"A twin version (TWC) also exists; it is not priced in the matrix.","img":3,"photos":["img/KGC_1.jpg","img/KGC_2.jpg","img/KGC_3.jpg"]},"KGB":{"adv":["Sea view","King-size bed","Balcony","42 m\u00b2 \u2013 largest standard room","Room location to be confirmed"],"pref":"Guests who want more room to spread out without moving to a suite.","tip":"Suites are the next jump: SAB (+300), one-bedroom suites (+400), private pool SKAPS (+500).","ver":"Confirm the allocated room\u2019s exact location and view before promising specifics.","img":3,"photos":["img/KGB_1.jpg","img/KGB_2.jpg","img/KGB_3.jpg"]},"SAB":{"adv":["Sea view and pool view","King-size bed + sofa-cum-bed","Terrace with sun lounger","Low-floor corner location","Bathtub with sea view"],"pref":"Guests who need a third bed (up to 3 guests) or want a suite with a sea-view bathtub and terrace.","tip":"SDB or SAC is only +100 more: +43 m\u00b2, living room, dining table and space for 4.","ver":"Confirm the terrace description and exact outdoor setup.","img":3,"photos":["img/SAB_1.jpg","img/SAB_2.jpg","img/SAB_3.jpg"]},"SDB":{"adv":["Sea view and pool view","King bed + sofa-cum-bed","Living room + terrace","Dining table for 4","Powder room and 1 WC"],"pref":"Families or groups of up to 4 who want a separate living room and dining space.","tip":"SAC is a no-charge swap if they want a kitchenette. Couples who prefer a private pool: SKAPS (+100, 2 guests only).","ver":"Verify the exact floor range (low and high options; source notes floors from the 3rd floor).","img":3,"photos":["img/SDB_1.jpg","img/SDB_2.jpg","img/SDB_3.jpg"]},"SAC":{"adv":["Sea view","King bed + sofa-cum-bed","Living room + balcony / terrace","Dining table for 4","Kitchenette, powder room, 1 WC"],"pref":"Longer stays and groups of up to 4 who value a kitchenette and living room.","tip":"SKAPS (+100) suits couples who want a private pool and beach access. SBE (+700) adds a second bedroom.","ver":"Confirm whether the allocated unit has a balcony or terrace (source mentions both).","img":3,"photos":["img/SAC_1.jpg","img/SAC_2.jpg","img/SAC_3.jpg"]},"SKAPS":{"adv":["Sea view","King-size bed","Private pool","Direct beach access","Ground-floor location"],"pref":"Couples (2 guests) who want a private pool and direct beach access.","tip":"Aura SKBPS (+1,900) adds a living room, corner layout and 92 m\u00b2. Larger groups cannot use this room: max 2 guests.","ver":"Private pool 395 \u00d7 254 cm, depth 1.1 m. Room 925 \u00d7 300 cm, ceiling 297 cm.","img":3,"photos":["img/SKAPS_1.jpg","img/SKAPS_2.jpg","img/SKAPS_3.jpg"]},"SBE":{"adv":["Sea view","Two-bedroom layout","King bed + twin beds + sofa-cum-bed","Terrace + dining table for 4","Kitchenette, 2 WCs, powder room"],"pref":"Families or groups of 4 who need two bedrooms plus a kitchenette.","tip":"Only SKBPS (+1,300) and SXA (+3,450) sit above it. Aura sleeps 2 only, so offer SXA to a party of 4.","ver":"Confirm maximum permitted occupancy and bedding setup before confirming.","img":3,"photos":["img/SBE_1.jpg","img/SBE_2.jpg","img/SBE_3.jpg"]},"SKBPS":{"adv":["Sea view, corner-room layout","King-size bed","Private pool and terrace","Direct beach access","Living room, dining for 4, 2 WCs"],"pref":"Couples who want a private pool, beach access and a separate living room.","tip":"Only one step up: Icon Suite SXA (+2,150) for 159 m\u00b2, 10th floor and room for 4.","ver":"Confirm connecting-room availability and pool dimensions (946 \u00d7 253 cm, depth 1.1 m listed).","img":3,"photos":["img/SKBPS_1.jpg","img/SKBPS_2.jpg","img/SKBPS_3.jpg"]},"SXA":{"adv":["Sea view and pool view","10th floor, large balcony + loungers","King bed + sofa-cum-bed","Living room and kitchenette","Dining table for 6"],"pref":"Guests who want the very best: 159 m\u00b2, top floor and premium extras.","tip":"Top of the ladder. Use the prices below to show how much each category adds.","ver":"Verify 10th-floor allocation and connecting-room option. Premium minibar and room automation.","img":3,"inbound":true,"photos":["img/SXA_1.jpg","img/SXA_2.jpg","img/SXA_3.jpg"]}},"opera":{"KGA":{"desc":"Collection - Sea View Room","cls":"SUP","count":82,"occ":3,"nums":["0103","0112","0203","0204","0205","0206","0207","0208","0209","0210","0211","0215","0216","0219","0221","0223","0225","0226","0227","0228","0229","0302","0303","0304","0305","0306","0307","0308","0309","0310","0314","0315","0322","0324","0325","0326","0327","0328","0402","0403","0404","0405","0406","0407","0408","0409","0413","0414","0423","0424","0425","0426","0502","0503","0504","0505","0506","0507","0508","0512","0513","0522","0523","0524","0602","0603","0604","0605","0606","0607","0611","0612","0621","0622","0702","0703","0704","0705","0706","0710","0711","0720"]},"TWA":{"desc":"Collection - Sea View Room - Twin","cls":"SUP","count":34,"occ":3,"nums":["0102","0126","0202","0212","0218","0220","0222","0224","0230","0311","0317","0319","0321","0323","0410","0416","0418","0420","0422","0509","0515","0517","0519","0521","0608","0614","0616","0618","0620","0707","0713","0715","0717","0719"]},"KGAHF":{"desc":"Signature Room - Panoramic Sea","cls":"PRE","count":26,"occ":3,"nums":["0802","0803","0804","0805","0807","0808","0809","0810","0811","0813","0815","0817","0901","0902","0903","0904","0905","0907","0909","0911","1003","1004","1005","1006","1007","1009"]},"TWAHF":{"desc":"Signature Room - Panoramic Sea","cls":"PRE","count":10,"occ":3,"nums":["0806","0812","0814","0816","0818","0906","0908","0910","1002","1008"]},"KGC":{"desc":"Gallery - Sea View Room with","cls":"DLX","count":16,"occ":3,"nums":["0104","0105","0106","0107","0108","0109","0110","0111","0115","0117","0119","0121","0122","0123","0124","0125"]},"TWC":{"desc":"Gallery - Sea View Room with","cls":"DLX","count":4,"occ":3,"nums":["0114","0116","0118","0120"]},"KGB":{"desc":"Gallery - Sea View Room","cls":"DLX","count":33,"occ":3,"nums":["0113","0213","0214","0217","0312","0313","0316","0318","0320","0411","0412","0415","0417","0419","0421","0510","0511","0514","0516","0518","0520","0609","0610","0613","0615","0617","0619","0708","0709","0712","0714","0716","0718"]},"SKAPS":{"desc":"Signature Room - Private Pool and","cls":"SIG","count":8,"occ":2,"nums":["0001","0002","0003","0004","0005","0006","0007","0008"]},"SAB":{"desc":"Collection Corner Suite","cls":"SUI","count":4,"occ":4,"nums":["0101","0127","0201","0231"]},"SDB":{"desc":"One Bedroom Collection Corner","cls":"SUI","count":13,"occ":4,"nums":["0301","0329","0401","0427","0501","0525","0601","0623","0701","0721","0801","0819","0912"]},"SAC":{"desc":"One Bedroom Atelier Suite","cls":"SUI","count":20,"occ":4,"nums":["1101","1102","1103","1104","1105","1106","1107","1108","2202","2203","2204","2205","2206","2207","2208","2209","3303","3304","3305","3306"]},"SBE":{"desc":"Two Bedroom Atelier Suite","cls":"ATL","count":5,"occ":5,"nums":["1109","2201","3301","3302","3307"]},"SKBPS":{"desc":"Aura Suite - Private Pool and Beach","cls":"SIG","count":1,"occ":2,"nums":["0009"]},"SXA":{"desc":"Icon Suite","cls":"PRES","count":1,"occ":4,"nums":["1001"]}},"plan":[{"key":"10","label":"10th floor","grp":"M","rooms":[{"c":13,"s":1,"n":"1009","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"1008","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"1007","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"1006","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"1005","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"1004","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"1003","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"1002","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":21,"s":3,"n":"1001","pc":"SXA","d":"Icon Suite","ada":false,"sq":null,"x":false}],"blocks":[{"c":10,"s":4,"t":"Savant"}]},{"key":"09","label":"9th floor","grp":"M","rooms":[{"c":8,"s":1,"n":"0912","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0911","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0910","pc":null,"d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0909","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0908","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"0907","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0906","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0905","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0904","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0903","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0902","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0901","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false}],"blocks":[{"c":21,"s":5,"t":"Club Lounge"}]},{"key":"08","label":"8th floor","grp":"M","rooms":[{"c":7,"s":1,"n":"0819","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0818","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0817","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0816","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0815","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0814","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"0813","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0812","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0811","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0810","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0809","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0808","pc":"KGAHF","d":"Signature Club Room","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0807","pc":"KGAHF","d":"Signature Club Room","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0806","pc":"TWAHF","d":"Signature Club Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0805","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0804","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0803","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0802","pc":"KGAHF","d":"Signature Club King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0801","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"07","label":"7th floor","grp":"M","rooms":[{"c":6,"s":1,"n":"0721","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0720","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0719","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0718","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0717","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0716","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0715","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"0714","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0713","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0712","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0711","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0710","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0709","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0708","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0707","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0706","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0705","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0704","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0703","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0702","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0701","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"06","label":"6th floor","grp":"M","rooms":[{"c":5,"s":1,"n":"0623","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":6,"s":1,"n":"0622","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0621","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0620","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0619","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0618","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0617","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0616","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"0615","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0614","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0613","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0612","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0611","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0610","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0609","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0608","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0607","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0606","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0605","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0604","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0603","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0602","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0601","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"05","label":"5th floor","grp":"M","rooms":[{"c":4,"s":1,"n":"0525","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":5,"s":1,"n":"0524","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":6,"s":1,"n":"0523","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0522","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0521","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0520","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0519","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0518","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0517","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"0516","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0515","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0514","pc":"TWA","d":"Gallery Sea View King","ada":false,"sq":null,"x":true},{"c":16,"s":1,"n":"0513","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0512","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0511","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0510","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0509","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0508","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0507","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0506","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0505","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0504","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0503","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0502","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":28,"s":1,"n":"0501","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"04","label":"4th floor","grp":"M","rooms":[{"c":3,"s":1,"n":"0427","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":4,"s":1,"n":"0426","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":5,"s":1,"n":"0425","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":6,"s":1,"n":"0424","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0423","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0422","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0421","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0420","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0419","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0418","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"0417","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0416","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0415","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0414","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0413","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0412","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0411","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0410","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0409","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0408","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0407","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0406","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0405","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0404","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0403","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":28,"s":1,"n":"0402","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":29,"s":1,"n":"0401","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"03","label":"3rd floor","grp":"M","rooms":[{"c":2,"s":1,"n":"0329","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false},{"c":3,"s":1,"n":"0328","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":4,"s":1,"n":"0327","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":5,"s":1,"n":"0326","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":6,"s":1,"n":"0325","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0324","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0323","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0322","pc":"KGA","d":"Collection Sea View King ADA","ada":true,"sq":44,"x":false},{"c":10,"s":1,"n":"0321","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0320","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"0319","pc":"KGB","d":"Collection Sea View Twin","ada":false,"sq":null,"x":true},{"c":13,"s":1,"n":"0318","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"0317","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0316","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0315","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0314","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0313","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0312","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0311","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0310","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0309","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0308","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0307","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0306","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0305","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0304","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":28,"s":1,"n":"0303","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":29,"s":1,"n":"0302","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":30,"s":1,"n":"0301","pc":"SDB","d":"One bedroom collection corner suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"02","label":"2nd floor","grp":"M","rooms":[{"c":1,"s":1,"n":"0231","pc":"SAB","d":"Collection Corner Suite","ada":false,"sq":null,"x":false},{"c":2,"s":1,"n":"0230","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":3,"s":1,"n":"0229","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":4,"s":1,"n":"0228","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":5,"s":1,"n":"0227","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":6,"s":1,"n":"0226","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0225","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0224","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"0223","pc":"KGA","d":"Collection Sea View King ADA","ada":true,"sq":44,"x":false},{"c":10,"s":1,"n":"0222","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0221","pc":"KGA","d":"Collection Sea View King ADA","ada":true,"sq":44,"x":false},{"c":12,"s":1,"n":"0220","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":44,"x":true},{"c":13,"s":1,"n":"0219","pc":"KGA","d":"Collection Sea View King ADA","ada":true,"sq":44,"x":false},{"c":14,"s":1,"n":"0218","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0217","pc":null,"d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":16,"s":1,"n":"0216","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":17,"s":1,"n":"0215","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":18,"s":1,"n":"0214","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":19,"s":1,"n":"0213","pc":"KGB","d":"Gallery Sea View King","ada":false,"sq":null,"x":false},{"c":20,"s":1,"n":"0212","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0211","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0210","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0209","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0208","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0207","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0206","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0205","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":28,"s":1,"n":"0204","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":29,"s":1,"n":"0203","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":30,"s":1,"n":"0202","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":31,"s":1,"n":"0201","pc":"SAB","d":"Collection Corner Suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"01","label":"1st floor","grp":"M","rooms":[{"c":3,"s":1,"n":"0127","pc":"SAB","d":"Collection Corner Suite","ada":false,"sq":null,"x":false},{"c":4,"s":1,"n":"0126","pc":"TWC","d":"Gallery Sea with terrace twin","ada":false,"sq":null,"x":true},{"c":5,"s":1,"n":"0125","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":6,"s":1,"n":"0124","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":7,"s":1,"n":"0123","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"0122","pc":"TWA","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":true},{"c":9,"s":1,"n":"0121","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"0120","pc":"TWC","d":"Gallery with terrace twin","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"0119","pc":"KGC","d":"Gallery with Terrace ADA","ada":true,"sq":44,"x":false},{"c":12,"s":1,"n":"0118","pc":"TWA","d":"Gallery with terrace twin","ada":false,"sq":44,"x":true},{"c":13,"s":1,"n":"0117","pc":"KGC","d":"Gallery with Terrace ADA","ada":true,"sq":44,"x":false},{"c":14,"s":1,"n":"0116","pc":"TWC","d":"Gallery with terrace twin","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"0115","pc":"KGC","d":"Gallery with Terrace ADA","ada":true,"sq":44,"x":false},{"c":16,"s":1,"n":"0114","pc":"TWC","d":"Gallery with terrace twin","ada":false,"sq":42,"x":false},{"c":17,"s":1,"n":"0113","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":42,"x":true},{"c":20,"s":1,"n":"0112","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0111","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0110","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0109","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0108","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0107","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0106","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0105","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":28,"s":1,"n":"0104","pc":"KGC","d":"Gallery Sea view with Terrace","ada":false,"sq":null,"x":false},{"c":29,"s":1,"n":"0103","pc":"KGA","d":"Collection Sea View King","ada":false,"sq":null,"x":false},{"c":30,"s":1,"n":"0102","pc":"TWA","d":"Collection Sea View Twin","ada":false,"sq":null,"x":false},{"c":31,"s":1,"n":"0101","pc":"SAB","d":"Collection Corner Suite","ada":false,"sq":null,"x":false}],"blocks":[{"c":19,"s":2,"t":"Center"}]},{"key":"00","label":"Ground floor","grp":"M","rooms":[{"c":20,"s":1,"n":"0001","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":21,"s":1,"n":"0002","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":22,"s":1,"n":"0003","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":23,"s":1,"n":"0004","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":24,"s":1,"n":"0005","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":25,"s":1,"n":"0006","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":26,"s":1,"n":"0007","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":27,"s":1,"n":"0008","pc":"SKAPS","d":"Signature Room - Private Pool and  Beach Access","ada":false,"sq":null,"x":false},{"c":28,"s":1,"n":"0009","pc":"SKBPS","d":"Aura Suite - Private Pool and Beach  Access","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"33","label":"Atelier building \u00b7 floor 3","grp":"A","rooms":[{"c":8,"s":1,"n":"3307","pc":"SBE","d":"Two Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"3306","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"3305","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"3304","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"3303","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"3302","pc":"SBE","d":"Two Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"3301","pc":"SBE","d":"Two Bedroom Atelier Suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"22","label":"Atelier building \u00b7 floor 2","grp":"A","rooms":[{"c":7,"s":1,"n":"2209","pc":"SBE","d":"Two Bedroom Atelier Suite","ada":false,"sq":null,"x":true},{"c":8,"s":1,"n":"2208","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"2207","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"2206","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"2205","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"2204","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"2203","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"2202","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"2201","pc":"SBE","d":"Two Bedroom Atelier Suite","ada":false,"sq":null,"x":false}],"blocks":[]},{"key":"11","label":"Atelier building \u00b7 floor 1","grp":"A","rooms":[{"c":7,"s":1,"n":"1109","pc":"SBE","d":"Two Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":8,"s":1,"n":"1108","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":9,"s":1,"n":"1107","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":10,"s":1,"n":"1106","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":11,"s":1,"n":"1105","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":12,"s":1,"n":"1104","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":13,"s":1,"n":"1103","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":14,"s":1,"n":"1102","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false},{"c":15,"s":1,"n":"1101","pc":"SAC","d":"One Bedroom Atelier Suite","ada":false,"sq":null,"x":false}],"blocks":[]}],"rph":{"0112":["img/rm_0112.jpg"],"0001":["img/rm_0001.jpg"],"0003":["img/rm_0003.jpg"],"0004":["img/rm_0004.jpg"],"0005":["img/rm_0005.jpg"],"0006":["img/rm_0006.jpg"],"0007":["img/rm_0007.jpg"],"0008":["img/rm_0008.jpg"],"0009":["img/rm_0009.jpg"],"0102":["img/rm_0102.jpg"],"0105":["img/rm_0105.jpg"],"0106":["img/rm_0106.jpg"],"0107":["img/rm_0107.jpg"],"0108":["img/rm_0108.jpg"],"0110":["img/rm_0110.jpg"],"0101":["img/rm_0101_1.jpg","img/rm_0101_2.jpg"],"0002":["img/rm_0002.jpg"],"0124":["img/rm_0124.jpg"],"0113":["img/rm_0113.jpg"],"0114":["img/rm_0114.jpg"],"0115":["img/rm_0115.jpg"],"0116":["img/rm_0116.jpg"],"0117":["img/rm_0117.jpg"],"0118":["img/rm_0118.jpg"],"0119":["img/rm_0119.jpg"],"0120":["img/rm_0120.jpg"],"0121":["img/rm_0121.jpg"],"0122":["img/rm_0122.jpg"],"0123":["img/rm_0123.jpg"],"0125":["img/rm_0125.jpg"],"0126":["img/rm_0126.jpg"],"0127":["img/rm_0127_1.jpg","img/rm_0127_2.jpg"],"0201":["img/rm_0201_1.jpg","img/rm_0201_2.jpg"],"0222":["img/rm_0222.jpg"],"0202":["img/rm_0202.jpg"],"0203":["img/rm_0203.jpg"],"0204":["img/rm_0204.jpg"],"0205":["img/rm_0205.jpg"],"0206":["img/rm_0206.jpg"],"0207":["img/rm_0207.jpg"],"0208":["img/rm_0208.jpg"],"0210":["img/rm_0210.jpg"],"0212":["img/rm_0212.jpg"],"0213":["img/rm_0213.jpg"],"0214":["img/rm_0214.jpg"],"0215":["img/rm_0215.jpg"],"0217":["img/rm_0217.jpg"],"0218":["img/rm_0218.jpg"],"0219":["img/rm_0219.jpg"],"0220":["img/rm_0220.jpg"],"0221":["img/rm_0221.jpg"],"0312":["img/rm_0312.jpg"],"0313":["img/rm_0313.jpg"],"0223":["img/rm_0223.jpg"],"0224":["img/rm_0224.jpg"],"0225":["img/rm_0225.jpg"],"0226":["img/rm_0226.jpg"],"0227":["img/rm_0227.jpg"],"0228":["img/rm_0228.jpg"],"0229":["img/rm_0229.jpg"],"0230":["img/rm_0230.jpg"],"0231":["img/rm_0231_1.jpg","img/rm_0231_2.jpg"],"0301":["img/rm_0301_1.jpg","img/rm_0301_2.jpg"],"0302":["img/rm_0302.jpg"],"0303":["img/rm_0303.jpg"],"0304":["img/rm_0304.jpg"],"0305":["img/rm_0305.jpg"],"0306":["img/rm_0306.jpg"],"0311":["img/rm_0311.jpg"],"0410":["img/rm_0410.jpg"],"0315":["img/rm_0315.jpg"],"0316":["img/rm_0316.jpg"],"0317":["img/rm_0317.jpg"],"0318":["img/rm_0318.jpg"],"0319":["img/rm_0319.jpg"],"0320":["img/rm_0320.jpg"],"0321":["img/rm_0321.jpg"],"0322":["img/rm_0322.jpg"],"0323":["img/rm_0323.jpg"],"0324":["img/rm_0324.jpg"],"0325":["img/rm_0325.jpg"],"0326":["img/rm_0326.jpg"],"0327":["img/rm_0327.jpg"],"0329":["img/rm_0329_1.jpg","img/rm_0329_2.jpg"],"0401":["img/rm_0401.jpg"],"0406":["img/rm_0406.jpg"],"0408":["img/rm_0408.jpg"],"0506":["img/rm_0506.jpg"],"0411":["img/rm_0411.jpg"],"0412":["img/rm_0412.jpg"],"0413":["img/rm_0413.jpg"],"0414":["img/rm_0414.jpg"],"0415":["img/rm_0415.jpg"],"0416":["img/rm_0416.jpg"],"0417":["img/rm_0417.jpg"],"0418":["img/rm_0418.jpg"],"0419":["img/rm_0419.jpg"],"0420":["img/rm_0420.jpg"],"0421":["img/rm_0421.jpg"],"0422":["img/rm_0422.jpg"],"0423":["img/rm_0423.jpg"],"0424":["img/rm_0424.jpg"],"0426":["img/rm_0426.jpg"],"0427":["img/rm_0427_1.jpg","img/rm_0427_2.jpg"],"0501":["img/rm_0501_1.jpg","img/rm_0501_2.jpg"],"0608":["img/rm_0608.jpg"],"0507":["img/rm_0507.jpg"],"0510":["img/rm_0510.jpg"],"0514":["img/rm_0514.jpg"],"0516":["img/rm_0516.jpg"],"0517":["img/rm_0517.jpg"],"0518":["img/rm_0518.jpg"],"0519":["img/rm_0519.jpg"],"0520":["img/rm_0520.jpg"],"0521":["img/rm_0521.jpg"],"0522":["img/rm_0522.jpg"],"0523":["img/rm_0523.jpg"],"0525":["img/rm_0525_1.jpg","img/rm_0525_2.jpg"],"0601":["img/rm_0601_1.jpg","img/rm_0601_2.jpg"],"0602":["img/rm_0602.jpg"],"0604":["img/rm_0604.jpg"],"0605":["img/rm_0605.jpg"],"0606":["img/rm_0606.jpg"],"0708":["img/rm_0708.jpg"],"0609":["img/rm_0609.jpg"],"0610":["img/rm_0610.jpg"],"0611":["img/rm_0611.jpg"],"0613":["img/rm_0613.jpg"],"0615":["img/rm_0615.jpg"],"0616":["img/rm_0616.jpg"],"0617":["img/rm_0617.jpg"],"0618":["img/rm_0618.jpg"],"0620":["img/rm_0620.jpg"],"0621":["img/rm_0621.jpg"],"0623":["img/rm_0623_1.jpg","img/rm_0623_2.jpg"],"0703":["img/rm_0703.jpg"],"0704":["img/rm_0704.jpg"],"0706":["img/rm_0706.jpg"],"0707":["img/rm_0707.jpg"],"0808":["img/rm_0808.jpg"],"0709":["img/rm_0709.jpg"],"0710":["img/rm_0710.jpg"],"0712":["img/rm_0712.jpg"],"0713":["img/rm_0713.jpg"],"0714":["img/rm_0714.jpg"],"0715":["img/rm_0715.jpg"],"0716":["img/rm_0716.jpg"],"0717":["img/rm_0717.jpg"],"0718":["img/rm_0718.jpg"],"0719":["img/rm_0719.jpg"],"0720":["img/rm_0720.jpg"],"0721":["img/rm_0721.jpg"],"0802":["img/rm_0802.jpg"],"0804":["img/rm_0804.jpg"],"0805":["img/rm_0805.jpg"],"0806":["img/rm_0806.jpg"],"0807":["img/rm_0807.jpg"],"0910":["img/rm_0910.jpg"],"0809":["img/rm_0809.jpg"],"0810":["img/rm_0810.jpg"],"0811":["img/rm_0811.jpg"],"0812":["img/rm_0812.jpg"],"0813":["img/rm_0813.jpg"],"0814":["img/rm_0814.jpg"],"0815":["img/rm_0815.jpg"],"0816":["img/rm_0816.jpg"],"0817":["img/rm_0817.jpg"],"0818":["img/rm_0818.jpg"],"0819":["img/rm_0819_1.jpg","img/rm_0819_2.jpg"],"0901":["img/rm_0901.jpg"],"0903":["img/rm_0903.jpg"],"0904":["img/rm_0904.jpg"],"0907":["img/rm_0907.jpg"],"0908":["img/rm_0908.jpg"],"0909":["img/rm_0909.jpg"],"1107":["img/rm_1107.jpg"],"0911":["img/rm_0911.jpg"],"0912":["img/rm_0912_1.jpg","img/rm_0912_2.jpg"],"1001":["img/rm_1001_1.jpg","img/rm_1001_2.jpg"],"1002":["img/rm_1002.jpg"],"1003":["img/rm_1003.jpg"],"1004":["img/rm_1004.jpg"],"1005":["img/rm_1005.jpg"],"1006":["img/rm_1006.jpg"],"1007":["img/rm_1007.jpg"],"1008":["img/rm_1008.jpg"],"1009":["img/rm_1009.jpg"],"1101":["img/rm_1101_1.jpg","img/rm_1101_2.jpg"],"1102":["img/rm_1102_1.jpg","img/rm_1102_2.jpg"],"1103":["img/rm_1103.jpg"],"1104":["img/rm_1104.jpg"],"1105":["img/rm_1105.jpg"],"1106":["img/rm_1106.jpg"],"1108":["img/rm_1108.jpg"],"1109":["img/rm_1109_1.jpg","img/rm_1109_2.jpg","img/rm_1109_3.jpg"],"2202":["img/rm_2202_1.jpg","img/rm_2202_2.jpg"],"2203":["img/rm_2203_1.jpg","img/rm_2203_2.jpg"],"2204":["img/rm_2204_1.jpg","img/rm_2204_2.jpg"],"2205":["img/rm_2205_1.jpg","img/rm_2205_2.jpg"],"2206":["img/rm_2206_1.jpg","img/rm_2206_2.jpg"],"2207":["img/rm_2207.jpg"],"2208":["img/rm_2208.jpg"],"2209":["img/rm_2209.jpg"],"3302":["img/rm_3302.jpg"],"3303":["img/rm_3303.jpg"],"3304":["img/rm_3304.jpg"],"3305":["img/rm_3305.jpg"],"3306":["img/rm_3306.jpg"]}};
+const $=s=>document.querySelector(s);
+const fmt=v=>v===0?'No charge':'+'+v.toLocaleString('en-US');
+const band=v=>v===0||v<=200?'b0':v<=700?'b1':v<=1300?'b2':'b3';
+const order=D.order, short=D.short;
+const FEAT=[['pano','Panoramic view'],['terrace','Terrace + loungers'],['pool','Private pool'],['living','Living room'],['kitchenette','Kitchenette'],['twobed','Two bedrooms']];
+const TABS=['rooms','finder','matrix','prefs','log'];
+let state={per:'today',tab:'rooms',room:'KGA',photo:0,filt:new Set(),floor:'01',rno:'',q:'',all:false,hl:null,sub:'upsell',exp:{}};
+try{const h=location.hash.slice(1);if(TABS.includes(h))state.tab=h;else if(order.includes(h.toUpperCase())){state.room=h.toUpperCase()}}catch(e){}
+const priceBasis='Amounts are the Supp column of the Upgrade Matrix. The matrix does not state a currency or whether the price is per night or per stay: confirm before quoting. Twin rooms (TWA, TWAHF, TWC) are not in the matrix.';
+function tabs(){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===state.tab))}
+const OP=D.opera;
+function floorLabel(n){const p=n.slice(0,2);const i=+p;if(p==='00')return 'Ground floor';if(i>=1&&i<=10)return 'Floor '+i;return 'Rooms '+p+'xx'}
+function groups(nums,sel){const g={};nums.forEach(n=>{(g[floorLabel(n)]=g[floorLabel(n)]||[]).push(n)});return Object.entries(g).map(([k,v])=>`<div class="fl"><span class="fn">${k}</span>${v.map(n=>`<button class="rn${n===sel?' sel':''}" data-rno="${n}" ${n===sel?'aria-current="true"':''}>${n}</button>`).join('')}</div>`).join('')}
+const TWIN={KGA:'TWA',KGAHF:'TWAHF',KGC:'TWC'};
+function roomsSection(code,sel){
+  const o=OP[code];if(!o)return '';
+  const tw=TWIN[code]&&OP[TWIN[code]];
+  const body=o.nums.length?groups(o.nums,sel):`<p class="empty" style="padding:0">No rooms are set up for ${code} in OPERA (0 rooms).</p>`;
+  return `<div class="sec"><h3>Rooms in this category</h3><p class="meta"><span><b>${o.count}</b> rooms</span><span>OPERA class <b>${o.cls}</b></span>${o.occ?`<span>OPERA max occupancy <b>${o.occ}</b></span>`:''}</p><div class="rooms">${body}${tw&&tw.nums.length?`<div class="lbl" style="margin:8px 0 0">Twin version ${TWIN[code]} · ${tw.count} rooms · not priced in the matrix</div>${groups(tw.nums,sel).replace(/class="rn"/g,'class="rn tw"')}`:''}</div></div>`}
+const LAB={pool:'Private pool',beach:'Direct beach access',twobed:'Two bedrooms',living:'Separate living room',kitchenette:'Kitchenette',minibar:'Premium minibar + automation',big_balcony:'Large balcony + loungers',pano:'Panoramic sea view',high:'High floor',terrace:'Terrace + sun loungers',tub:'Sea-view bathtub',sofa:'Sofa-bed',dining:'Dining table',poolview:'Sea + pool view',corner:'Corner location'};
+const PRIO=['pool','beach','twobed','living','minibar','big_balcony','kitchenette','pano','high','terrace','tub','corner','sofa','dining','poolview'];
+const PLAN={};D.plan.forEach(f=>f.rooms.forEach(r=>PLAN[r.n]=r));
+function chips(){return `<div class="chips" role="group" aria-label="Filter by what the guest wants">${FEAT.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${state.filt.has(k)}">${l}</button>`).join('')}</div>`}
+function roomNote(roomNo,code){
+  const p=PLAN[roomNo];if(!p)return '';const o=ROOMS[roomNo];const out=[];
+  if(p.ada)out.push('<b>Accessible room (ADA)</b> on the floor plan. Check the guest’s needs before offering a move.');
+  if(p.sq)out.push(`<b>${p.sq} m²</b> on the floor plan for this room (category guide: ${D.rooms[TWB[o]||o].st}).`);
+  if(p.x)out.push(`<b>Check category:</b> the floor plan shows ${p.pc} (${p.d||'no description'}) but OPERA shows ${o}. Prices below follow OPERA. Confirm before quoting.`);
+  return out.length?`<div class="warnbox">${out.map(x=>`<span>${x}</span>`).join('')}</div>`:'';
+}
+const PITCH={};
+const CUR={KGA:'sea-view king room with a balcony',KGAHF:'panoramic sea-view king room',KGC:'sea-view king room with a terrace',KGB:'sea-view king room',SAB:'Collection Corner Suite',SDB:'one-bedroom corner suite',SAC:'one-bedroom Atelier suite',SKAPS:'private pool room',SBE:'two-bedroom Atelier suite',SKBPS:'Aura Suite',SXA:'Icon Suite'};
+const ANGLE={KGAHF:'a wider view from a higher floor',KGC:'outdoor space of your own',KGB:'extra space to spread out',SAB:'more space and a suite feel',SDB:'room to relax with a separate living area',SAC:'room to relax, with a kitchenette',SKAPS:'privacy, with your own pool and direct beach access',SBE:'room for the whole family or group, with two bedrooms',SKBPS:'privacy and space, with your own pool and a living room',SXA:'the very best we have to offer'};
+const FIT={KGAHF:'This suits guests who care most about the view.',KGC:'This suits guests who like to sit outside.',KGB:'This suits guests who want more space without moving to a suite.',SAB:'This suits guests who want a suite, or need a third bed.',SDB:'This suits families or groups of up to four, or anyone who wants a separate living room.',SAC:'This suits longer stays and groups of up to four.',SKAPS:'This suits couples who want privacy.',SBE:'This suits families or groups who need two bedrooms.',SKBPS:'This suits couples who want privacy and space.',SXA:'This suits guests who want the top room in the hotel.'};
+const PIC={KGAHF:'From a high floor you look out over the sea in a wide panoramic view, and you keep the comfort of a king bed and your own balcony.',KGC:'You step out onto your own terrace, with two sun loungers, and look straight out over the sea, a lovely place to start or finish your day.',KGB:'It is the largest of our standard sea-view rooms at 42 m², with a king bed and a balcony, so you have more room to settle in.',SAB:'It is a corner suite of 57 m² with a sea and pool view. You have a king bed plus a sofa-bed, a terrace with a sun lounger, and a bathtub with a sea view.',SDB:'It is a one-bedroom corner suite of 100 m², with a separate living room, a terrace, a dining table for four and a sea and pool view. It feels like a home by the sea.',SAC:'It is a one-bedroom Atelier suite of 100 m², with a separate living room, a kitchenette, a dining table for four and outdoor space of its own.',SKAPS:'It has its own private pool and direct access to the beach, with a sea view and a king bed. It is made for privacy for two.',SBE:'It is a two-bedroom Atelier suite of 137 m²: a king bedroom and a twin bedroom, a kitchenette, a dining table for four and a terrace. It is made for a family or small group.',SKBPS:'The Aura Suite is a 92 m² corner suite with its own private pool and terrace, direct beach access, a separate living room and a dining table for four. It is made for two guests.',SXA:'It is our Icon Suite: 159 m² on the 10th floor, with a large balcony with loungers, a living room, a kitchenette and a dining table for six, plus a premium minibar and room automation.'};
+function explain(code,x,prev,roomNo,baseTxt,gains,loses){
+  const {r,T,unk,dl,ap}=x,R=D.rooms[code];
+  const price=r.supp===0?'at no extra charge':'for a supplement of '+r.supp.toLocaleString('en-US');
+  const open=`Good day. Your original booking is ${short[code]}, and I hope you are enjoying it. I have ${prev?'a higher category':'the next category'} available for you, ${r.name}. If you would like ${ANGLE[r.code]||'something more'}, I would be glad to upgrade you.`;
+  const pic=PIC[r.code]||'';
+  const ben=[];
+  if(!unk&&dl>=5)ben.push(`${ap?'about ':''}${dl} m² more space (${baseTxt} to ${T.st})`);
+  if(!unk&&T.cap>R.cap)ben.push(`room for ${T.cap} guests instead of ${R.cap}`);
+  if(r.code==='KGB')ben.push('the largest of our standard sea-view rooms');
+  PRIO.filter(k=>!unk&&T.f.includes(k)&&!R.f.includes(k)).forEach(k=>ben.push(PH[k]));
+  if(unk)ben.push('a family connecting layout');
+  const LM={'No panoramic view':'this room does not have the panoramic view','Balcony instead of terrace':'it has a balcony rather than a terrace'};
+  const note=loses.length?'To be open with you, '+loses.map(l=>LM[l]||l.toLowerCase()).join(' and ')+'.':'';
+  const explainTxt='Compared with your current room, you would have '+(ben.length?ben.join(', ').replace(/, ([^,]*)$/,' and $1'):'a different category')+'.';
+  const fit=FIT[r.code]||'';
+  const close=`This upgrade is available ${price}. Would you like me to arrange the move for you? There is no obligation, and you are very welcome to keep your current room.`;
+  const hes=prev?`If the guest hesitates, offer the lower step: ${prev.r.name} (${fmt(prev.r.supp)}). If they prefer to stay, thank them and keep the current room; do not press.`:`If the guest hesitates, thank them and keep the current room. Do not press.`;
+  const care=(D.rc[r.code]&&D.rc[r.code].ver)||'No fact sheet for this category. Confirm size, capacity, bedding and view in OPERA.';
+  const occ=(!unk&&T.cap<R.cap)?` This category has a maximum of ${T.cap} guests, fewer than your current room (${R.cap}). Check the party size first.`:'';
+  return {open,explainTxt,note,fit,close,hes,care:care+occ,pic,full:[open,pic,explainTxt,note,fit,close].filter(Boolean).join('\n\n')};
+}
+const PH={pool:'a private pool',beach:'direct beach access',twobed:'two bedrooms',living:'a separate living room',minibar:'a premium minibar and room automation',big_balcony:'a large balcony with loungers',kitchenette:'a kitchenette',pano:'a panoramic sea view',high:'a high floor',terrace:'a terrace with sun loungers',tub:'a sea-view bathtub',corner:'a corner location',sofa:'a sofa-bed',dining:'a dining table',poolview:'a sea and pool view'};
+function upsellCards(code,roomNo,twin){
+  const R=D.rooms[code],p=PLAN[roomNo]||{};
+  const baseSize=p.sq||R.size, baseTxt=p.sq?p.sq+' m²':R.st;
+  const rows=(D.rows[code]||[]).slice().sort((a,b)=>a.supp-b.supp);
+  const info=rows.map(r=>{const T=D.rooms[r.code],unk=false;
+    const dl=(!unk&&T.size&&baseSize)?T.size-baseSize:null;
+    return {r,T,unk,dl,ap:(r.code==='KGAHF'||(code==='KGAHF'&&!p.sq))};});
+  let best=null;info.forEach(x=>{if(x.dl>=10&&x.r.supp>0){const v=x.r.supp/x.dl;if(!best||v<best.v)best={v,c:x.r.code}}});
+  const fr=info.filter(x=>{if(!state.filt.size)return true;const f=x.T.f||[];return [...state.filt].every(k=>f.includes(k))});
+  let body;
+  if(!rows.length)body=`<div class="empty">This is the top category. There is nothing higher to offer.</div>`;
+  else if(!fr.length)body=`<div class="empty">No higher category matches every filter. Clear a filter to see all options.</div>`;
+  else body=`<div class="ups">${fr.map((x,i)=>{
+    const {r,T,unk,dl,ap}=x,O=OP[r.code]||{nums:[],count:0};
+    const gains=unk?[]:PRIO.filter(k=>T.f.includes(k)&&!R.f.includes(k)).map(k=>LAB[k]);
+    if(r.code==='KGB')gains.push('Largest standard room');
+    const loses=unk?[]:[...(R.f.includes('pano')&&!T.f.includes('pano')?['No panoramic view']:[]),...(R.f.includes('terrace')&&r.code==='KGB'?['Balcony instead of terrace']:[])];
+    const pts=[];
+    if(!unk&&dl!==null&&dl!==0)pts.push(`<b>${ap?'≈':''}${dl>0?'+':'−'}${Math.abs(dl)} m²</b> of space <span class="mu">(${baseTxt} → ${T.st})</span>`);
+    if(!unk&&T.cap>R.cap)pts.push(`Sleeps <b>${T.cap}</b> <span class="mu">(now ${R.cap})</span>`);
+    if(!unk&&T.cap<R.cap)pts.push(`<b>Max ${T.cap} guests</b> <span class="mu">(now ${R.cap})</span>`);
+    if(!unk&&T.beds!==R.beds)pts.push(`Beds: <b>${T.beds}</b>`);
+    gains.forEach(g=>pts.push(g));
+    if(unk)pts.push('Family connecting layout. Confirm details in OPERA.');
+    const lose=loses.map(g=>`<li class="lose">${g}</li>`).join('');
+    // pitch
+    const price=r.supp===0?'at no extra charge':'for a supplement of '+r.supp.toLocaleString('en-US');
+    const bits=[];if(!unk&&dl>=5)bits.push(dl+' m² more space');if(r.code==='KGB')bits.push('the largest standard room');PRIO.filter(k=>!unk&&T.f.includes(k)&&!R.f.includes(k)).slice(0,3).forEach(k=>bits.push(PH[k]));
+    const pitch=`Your original booking is ${short[code]}, but I have ${i===0?'the next category':'a higher category'} available for you, ${r.name}, ${r.supp===0?'at no extra charge':'for a supplement of '+r.supp.toLocaleString('en-US')}.`+(unk?' It is a family connecting layout.':(bits.length?' You would have '+bits.join(', ').replace(/, ([^,]*)$/,' and $1')+'.':''))+' Would you like me to arrange it for you?';
+    const id='p'+i;PITCH[id]=pitch;
+    const ex=explain(code,x,fr[i-1]||null,roomNo,baseTxt,gains,loses);const eid='e'+i;PITCH[eid]=ex.full;const isOpen=!!state.exp[r.code];
+    const perm=(dl>=10&&r.supp>0)?`<div class="mu" style="font-size:12px">About ${Math.round(r.supp/dl).toLocaleString('en-US')} per extra m²</div>`:'';
+    const pills=O.nums.length&&O.nums.length<=8?`<div class="row">${O.nums.map(n=>`<button class="rn" data-rno="${n}">${n}</button>`).join('')}</div>`:'';
+    const hlBtn=O.nums.length?`<span class="mu">${O.count} rooms in this category</span>`:`<span class="mu">No rooms set up in OPERA</span>`;
+    return `<article class="uc"><div class="h"><div><div class="tags"><span class="to">${r.code}</span>${i===0?'<span class="tag">Nearest step</span>':''}${best&&best.c===r.code?'<span class="tag best">Best value</span>':''}</div><div class="nm">${r.name}</div></div><span class="pr ${band(r.supp)}">${fmt(r.supp)}</span></div>
+    <ul class="gl">${pts.map(g=>`<li>${g}</li>`).join('')}${lose}${!pts.length&&!lose?'<li>Category change only. Confirm features.</li>':''}</ul>${perm}
+    <div class="say"><span class="k">Say this</span><p id="${id}">“${pitch}”</p><button class="btn" data-copy="${id}">Copy</button></div>
+    <button class="btn" data-exp="${r.code}" aria-expanded="${isOpen}">${isOpen?'Hide sales talk':'Sales talk to the guest'}</button>
+    ${isOpen?`<div class="exp"><div class="es"><span class="k">1 · Opening</span><p>${ex.open}</p></div>${ex.pic?`<div class="es"><span class="k">2 · Picture the stay</span><p>${ex.pic}</p></div>`:''}<div class="es"><span class="k">3 · What changes for the guest</span><p>${ex.explainTxt}${ex.note?' '+ex.note:''}${ex.fit?' '+ex.fit:''}</p></div><div class="es"><span class="k">4 · Close</span><p>${ex.close}</p></div><button class="btn" data-copy="${eid}">Copy sales talk</button><div class="es sub"><span class="k">If the guest hesitates</span><p>${ex.hes}</p></div><div class="es sub"><span class="k">Check first</span><p>${ex.care}</p></div></div>`:''}
+    <button class="btn logbtn" data-log="${code}|${r.code}|${r.supp}|${roomNo||''}">Log this offer</button>
+    <div class="avail">${pills}<div class="row">${hlBtn}</div></div></article>`}).join('')}</div>`;
+  const how=`<ol class="how"><li><b>Ask</b> what matters most to the guest.</li><li><b>Start</b> with the nearest step.</li><li><b>Say</b> the supplement and what the guest gains.</li><li><b>Confirm</b> the room is free in OPERA.</li></ol>`;
+  return `<div class="upsell"><h3>Upsell options for room ${roomNo} <span class="mu">(${twin||code})</span></h3>${how}${rows.length?`<div class="lbl" style="margin:14px 0 0">Guest asked for</div>${chips()}`:''}${body}</div>`;
+}
+function gainRows(code){
+  return D.rows[code]||[];
+}
+function detail(code,roomNo,twin){
+  const R=D.rooms[code], C=D.rc[code];
+  const hasProfile=!!C;
+  let top='';
+  if(hasProfile){
+    const own=(roomNo&&RPH[roomNo])||[];
+    const ph=[...own,...C.photos], p=Math.min(state.photo,Math.max(ph.length-1,0));
+    const gcap=!roomNo?'':own.length?(p<own.length?`<p class="gcap"><b>Room ${roomNo}</b> · photo of this room`+(own.length>1?` (${p+1} of ${own.length})`:'')+`</p>`:`<p class="gcap">Category photo. Not this exact room.</p>`):`<p class="gcap">No photo of room ${roomNo} yet. Showing the category photos.</p>`;
+    const gal=ph.length?`<div class="gal"><img class="hero" src="${ph[p]}" alt="${roomNo&&p<own.length?'Room '+roomNo:short[code]} photo ${p+1}">${gcap}<div class="thumbs">${ph.map((s,i)=>`<button data-ph="${i}" aria-label="Photo ${i+1}" ${i===p?'aria-current="true"':''}><img src="${s}" alt=""></button>`).join('')}</div></div>`:`<div class="gal"><div class="nophoto">Photos to be added</div></div>`;
+    top=`<div class="top">${gal}<div>
+      <div class="facts"><div class="fact"><span>Size</span><b>${R.st}</b></div><div class="fact"><span>Max guests</span><b>${R.cap}</b></div><div class="fact"><span>Beds</span><b>${R.beds}</b></div></div>
+      <div class="lbl">Key advantages</div><ul class="adv">${C.adv.map(a=>`<li>${a}</li>`).join('')}</ul></div></div>
+      <div class="guide"><div><span class="k">Room preference</span><p>${C.pref}</p></div>
+      ${C.inbound?'':`<div><span class="k">Upsell tip</span><p>${C.tip}</p></div>`}
+      <p class="chk"><b>Check before promising:</b> ${C.ver}</p></div>`;
+  }else{
+    top=`<div class="guide"><div><span class="k">Room preference</span><p>Confirm the guest’s needs before offering this category.</p></div><p class="chk"><b>Check before promising:</b> No fact sheet was provided for ${code}. Confirm size, capacity, bedding and view in OPERA.</p></div>`;
+  }
+  const rows=gainRows(code);
+  const fr=rows.filter(r=>{if(!state.filt.size)return true;const f=(D.rooms[r.code]||{}).f||[];return [...state.filt].every(k=>f.includes(k)||(k==='pool'&&f.includes('pool'))||(k==='pano'&&f.includes('pano')))});
+  let up;
+  if(!rows.length){up=`<div class="empty">Top of the ladder: there is no higher category.</div>`}
+  else{
+    up=`<div class="chips" role="group" aria-label="Filter by what the guest wants">${FEAT.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${state.filt.has(k)}">${l}</button>`).join('')}</div>
+    <div class="tw"><table><thead><tr><th>To</th><th>Category</th><th>Supplement</th><th>Rooms</th><th class="gain">What the guest gains</th></tr></thead><tbody>${fr.length?fr.map(r=>`<tr><td class="cd">${r.code}</td><td>${r.name}<small class="g">${r.gain}</small></td><td><span class="pr ${band(r.supp)}">${fmt(r.supp)}</span></td><td class="n">${(OP[r.code]||{count:'–'}).count}</td><td class="gain">${r.gain}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">No higher category matches every filter. Clear a filter to see all options.</td></tr>`}</tbody></table></div>`;
+  }
+  const inb=order.filter(c=>c!==code&&D.matrix[c]&&D.matrix[c][code]!==undefined);
+  const inbT=inb.length?`<details ${!rows.length||code==='SXA'?'open':''}><summary>Price to reach ${code} from each category</summary><div class="tw"><table><thead><tr><th>From</th><th>Category</th><th>Supplement</th><th>Size change</th></tr></thead><tbody>${inb.map(c=>{const v=D.matrix[c][code];const a=D.rooms[c].size,b=R.size;const d=(a&&b)?((c==='KGAHF'||code==='KGAHF')?'≈':'')+(b-a>=0?'+':'−')+Math.abs(b-a)+' m²':'n/a';return `<tr><td class="cd">${c}</td><td>${short[c]}</td><td><span class="pr ${band(v)}">${fmt(v)}</span></td><td class="gain">${d}</td></tr>`}).join('')}</tbody></table></div></details>`:'';
+  const tw=twin?`<p class="note" style="color:var(--warn);margin:0"><b>Twin room (${twin}).</b> The matrix has no twin code, so the prices below are for the king category ${code}. Confirm the twin price before quoting.</p>`:'';
+  const head=`<div class="rh"><h2>${roomNo?'Room '+roomNo+' · ':''}${short[code]}</h2><span class="code">${twin||code}</span></div>`;
+  if(roomNo){
+    const o=ROOMS[roomNo],p=PLAN[roomNo]||{},fp=D.plan.find(f=>f.rooms.some(r=>r.n===roomNo)),OO=OP[o]||{},up=(D.rows[code]||[]).length;
+    const ownP=RPH[roomNo]||[];
+    const ph=ownP[0]||(C&&C.photos&&C.photos[0]);
+    const sm=`<div class="sum${ownP.length?' own':''}">${ph?`<button class="sp" data-ph="0" data-sub="details" aria-label="Open photos of room ${roomNo}"><img src="${ph}" alt="${ownP.length?'Room '+roomNo:short[code]}">${ownP.length?'<em>This room</em>':''}</button>`:`<div class="nophoto">No photo</div>`}<div class="t"><span class="eb">${fp?fp.label:''}</span><h2>Room ${roomNo} · ${short[code]}</h2><div class="cs"><span><b>${p.sq?p.sq+' m²':R.st}</b> size</span>${R.cap?`<span><b>${R.cap}</b> guests</span>`:''}${R.beds?`<span><b>${R.beds}</b></span>`:''}<span>OPERA class <b>${OO.cls||'–'}</b></span></div></div><span class="code">${twin||code}</span></div>`;
+    const tabsH=`<div class="seg" role="tablist"><button role="tab" data-sub="upsell" aria-selected="${state.sub==='upsell'}">Upsell options<small>${up}</small></button><button role="tab" data-sub="details" aria-selected="${state.sub==='details'}">Room details</button><button role="tab" data-sub="rooms" aria-selected="${state.sub==='rooms'}">Rooms and prices to reach</button></div>`;
+    let pane;
+    if(state.sub==='details')pane=`<div class="pane">${top}</div>`;
+    else if(state.sub==='rooms')pane=`<div class="pane">${roomsSection(code,roomNo)}${inbT.replace('<details ','<details open ')}</div>`;
+    else pane=`<div class="pane">${upsellCards(code,roomNo,twin)}</div>`;
+    return `<section class="room">${sm}${tw}${roomNote(roomNo,code)}${tabsH}${pane}<p class="note">${priceBasis}</p></section>`;
+  }
+  return `<section class="room">${head}${tw}${top}${roomsSection(code,roomNo)}<div class="sec"><h3>Upgrade prices from ${code}</h3>${rows.length?'<div class="lbl" style="margin:0">Tap a filter to match what the guest asks for</div>':''}${up}</div>${inbT}<p class="note">${priceBasis}</p></section>`;
+}
+function railHTML(code){
+  return `<aside class="rail"><h2>Guest is booked in</h2><ol>${order.map(c=>`<li><button data-room="${c}" ${c===code?'aria-current="true"':''}><span class="c">${c}</span><span>${short[c]}</span></button></li>`).join('')}</ol></aside>`;
+}
+function renderFinder(){$('#view').innerHTML=`<div class="finder">${railHTML(state.room)}${detail(state.room)}</div>`}
+const RPH=D.rph||{};
+const ROOMS={};Object.entries(D.opera).forEach(([c,o])=>o.nums.forEach(n=>ROOMS[n]=c));
+const TWB={TWA:'KGA',TWAHF:'KGAHF',TWC:'KGC'};
+const TONE={KGA:0,TWA:0,KGAHF:1,TWAHF:1,KGC:2,TWC:2,KGB:2,SAB:3,SDB:3,SAC:3,SBE:3,SKAPS:4,SKBPS:4,SXA:4};
+const AT=['11','22','33'];
+const bldOf=k=>AT.includes(k)?'A':'M';
+const BLD={M:{name:'Main building',sub:'Ground + 10 floors',img:'img/bld_main.jpg',alt:'Main building, ten floors with stepped terraces',floors:['00','01','02','03','04','05','06','07','08','09','10'],first:'01'},A:{name:'Atelier building',sub:'3 floors',img:'img/bld_atelier.jpg',alt:'Atelier building, three floors',floors:['11','22','33'],first:'11'}};
+const BCOUNT={};D.plan.forEach(f=>{BCOUNT[f.grp]=(BCOUNT[f.grp]||0)+f.rooms.length});
+const fl=p=>p==='00'?'Ground':AT.includes(p)?'Floor '+p[0]:String(+p);
+function bldHTML(){const cur=bldOf(state.floor);return `<div><div class="lbl">Building</div><div class="bld" role="group" aria-label="Building">${['M','A'].map(k=>{const b=BLD[k];return `<button class="bc" data-bld="${k}" aria-pressed="${k===cur}"><img src="${b.img}" alt="${b.alt}" loading="lazy"><span><b>${b.name}</b><small>${b.sub} · ${BCOUNT[k]} rooms on the plan</small></span></button>`}).join('')}</div></div>`}
+function planHTML(){
+  const cur=bldOf(state.floor);
+  const list=state.hl?D.plan:state.all?D.plan.filter(f=>f.grp===cur):D.plan.filter(f=>f.key===state.floor);
+  const hl=state.hl;
+  const fh=list.map(f=>`<div class="pf"><div class="pl">${f.grp==='M'?'Main building · ':''}${f.label}</div><div class="pg">${f.blocks.map(b=>`<div class="pb" style="grid-column:${b.c} / span ${b.s}">${b.t}</div>`).join('')}${f.rooms.map(r=>{const o=ROOMS[r.n];const cls=['pt','t'+TONE[o]];if(hl)cls.push(o===hl?'hl':'dim');
+    const tag=(r.sq?r.sq+' m²':'');
+    return `<button class="${cls.join(' ')}" style="grid-column:${r.c} / span ${r.s}" data-rno="${r.n}" ${r.n===state.rno?'aria-current="true"':''} title="${r.n} · ${o}${r.d?' · '+r.d:''}${r.ada?' · ADA':''}${r.x?' · floor plan shows '+r.pc:''}"><b>${r.n}</b><small>${o}${tag?' · '+tag:''}</small>${r.ada?'<i>ADA</i>':''}${r.x?'<i class="w" aria-label="Category differs from OPERA">!</i>':''}</button>`}).join('')}</div></div>`).join('');
+  const n=hl?D.plan.reduce((s,f)=>s+f.rooms.filter(r=>ROOMS[r.n]===hl).length,0):0;
+  return `<div><div class="plan" id="plan">${fh}</div>${hl?`<p class="pnote"><b>${n} ${hl} rooms</b> outlined in black. Other rooms are dimmed. <button class="btn" data-hl="${hl}" aria-pressed="true">Clear</button></p>`:`<p class="pnote">Select a room on the plan. The code under each number is the OPERA category; darker colour is a higher category. ADA marks accessible rooms; ! marks a room where the plan and OPERA disagree.</p>`}</div>`;
+}
+function renderRooms(){
+  const rno=state.rno, rc=!state.miss&&rno&&ROOMS[rno];
+  let det;
+  if(!rc) det=`<section class="room"><div class="empty">Type a room number in the search box to see its upsell options and prices.</div></section>`;
+  else{const base=TWB[rc]||rc;det=detail(base,rno,TWB[rc]?rc:null)}
+  $('#view').innerHTML=`<div class="rf">${det}</div>`;
+}
+function renderMatrix(){
+  const rowsC=order.filter(c=>c!=='SXA'),cols=order.filter(c=>c!=='KGA');
+  $('#view').innerHTML=`<h2 style="font:700 24px var(--head);margin:0 0 6px">Every upgrade price at a glance</h2><p class="note" style="margin:0 0 14px">Read across from the category the guest has booked to the category you want to offer. Select a row code to open that room.</p>
+  <div class="tw"><table class="mx"><thead><tr><th>From ↓ To →</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rowsC.map(r=>`<tr><th><button data-go="${r}" style="all:unset;cursor:pointer;display:block;padding:0 6px">${r}</button></th>${cols.map(c=>{const v=D.matrix[r][c];return v===undefined?'<td class="na"></td>':`<td class="k ${band(v)}" title="${r} to ${c}: ${fmt(v)}">${v.toLocaleString('en-US')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="legend"><span><i class="b0"></i>Up to 200</span><span><i class="b1"></i>201–700</span><span><i class="b2"></i>701–1,300</span><span><i class="b3"></i>Above 1,300</span></div>
+  <div class="keys">${order.map(c=>`<div><b>${c}</b> ${short[c]}</div>`).join('')}</div><p class="note">${priceBasis}</p>`;
+}
+const PREF=[['Sea view, king bed, balcony (base)','Collection Sea View','KGA','Base rate',0],['Best view or a higher floor','Signature Panoramic Sea View','KGAHF','+100',100],['Terrace with 2 sun loungers','Gallery Sea View + Terrace','KGC','+150',150],['More room space (42 m²)','Gallery Sea View','KGB','+200',200],['Suite, third bed, sea-view bathtub','Collection Corner Suite','SAB','+500',500],['Separate living room, up to 4 guests','1-Bed Collection Corner / 1-Bed Atelier','SDB / SAC','+600',600],['Private pool and beach access','Signature Private Pool / Aura Suite','SKAPS / SKBPS','+700 / +2,600',700],['Two bedrooms, family of 4 or more','2-Bed Atelier Suite','SBE','+1,300',1300],['Top floor, 159 m², premium extras','Icon Suite','SXA','+4,750',4750],['Twin beds','Twin variants (TWA, TWAHF, TWC)','Not in matrix','Check price',null]];
+const PTW={KGA:'TWA',KGAHF:'TWAHF',KGC:'TWC'};
+function prefRooms(codes){if(codes==='Not in matrix')return `<b>${['TWA','TWAHF','TWC'].reduce((s,c)=>s+(D.opera[c]?D.opera[c].count:0),0)}</b>`;return codes.split(' / ').map(c=>{const o=D.opera[c];if(!o)return '–';const tw=PTW[c]&&D.opera[PTW[c]];return `<b>${o.count}</b>${tw?` <small>+ ${tw.count} twin</small>`:''}`}).join(' / ')}
+function renderPrefs(){
+  $('#view').innerHTML=`<h2 style="font:700 24px var(--head);margin:0 0 6px">Match what the guest asks for to a category</h2><p class="note" style="margin:0 0 14px">Ask first. Listen for the one feature the guest cares about, then offer the category that has it. Prices are from KGA.</p>
+  <div class="tw"><table><thead><tr><th>Guest asks for</th><th>Offer</th><th>Code</th><th>Rooms</th><th>Supp from KGA</th></tr></thead><tbody>${PREF.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cd">${r[2].split(' / ').map(c=>order.includes(c)?`<button data-go="${c}" style="all:unset;cursor:pointer;text-decoration:underline">${c}</button>`:c).join(' / ')}</td><td class="rc">${prefRooms(r[2])}</td><td>${r[4]===null||r[4]===0?`<b>${r[3]}</b>`:`<span class="pr ${band(r[4])}">${r[3]}</span>`}</td></tr>`).join('')}<tr><td colspan="3"><b>All room categories</b></td><td class="rc"><b>${Object.values(D.opera).reduce((s,o)=>s+o.count,0)}</b></td><td></td></tr></tbody></table></div>
+  <p class="note">Rooms is the number of rooms in each category in OPERA. Twin rooms are shown separately where a category has them.</p>
+  <p class="note">${priceBasis}</p>`;
+}
+function render(){tabs();({rooms:renderRooms,finder:renderFinder,matrix:renderMatrix,prefs:renderPrefs,log:renderLog})[state.tab]();syncSearch();renderRail()}
+function syncSearch(){const i=$('#rsearch');if(i&&i.value!==state.q)i.value=state.q;const m=$('#smsg');if(m)m.textContent=state.miss?'No room matches "'+state.q+'".':''}
+document.addEventListener('click',e=>{
+  if(logClick(e))return;
+  const cp=e.target.closest('[data-copy]');
+  if(cp){const id=cp.dataset.copy,txt=PITCH[id]||'';const done=()=>{cp.textContent='Copied';setTimeout(()=>{cp.textContent='Copy'},1600)};
+    const fb=()=>{const el=document.getElementById(id);if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}cp.textContent='Press copy'};
+    try{navigator.clipboard.writeText(txt).then(done,fb)}catch(_){fb()}return}
+  const t=e.target.closest('[data-tab],[data-room],[data-ph],[data-f],[data-go],[data-floor],[data-bld],[data-rno],[data-hl],[data-all],[data-sub],[data-exp]');if(!t)return;
+  if(t.dataset.bld){if(bldOf(state.floor)!==t.dataset.bld){state.floor=BLD[t.dataset.bld].first}state.all=false;state.hl=null}
+  else if(t.dataset.floor){state.floor=t.dataset.floor;state.all=false}
+  else if(t.dataset.all){state.all=!state.all}
+  else if(t.dataset.sub){state.sub=t.dataset.sub}
+  else if(t.dataset.exp){const k=t.dataset.exp;state.exp[k]=!state.exp[k]}
+  else if(t.dataset.hl){state.hl=state.hl===t.dataset.hl?null:t.dataset.hl;if(state.hl)state.all=true}
+  else if(t.dataset.rno){state.miss=false;state.rno=t.dataset.rno;state.floor=t.dataset.rno.slice(0,2);state.q='';state.photo=0;state.filt.clear();state.hl=null;state.sub='upsell';state.exp={};if(state.tab!=='rooms'){state.tab='rooms';try{location.hash='rooms'}catch(_){}}}
+  else if(t.dataset.tab){state.tab=t.dataset.tab;try{location.hash=state.tab}catch(_){}}
+  else if(t.dataset.room){state.room=t.dataset.room;state.photo=0;state.filt.clear()}
+  else if(t.dataset.ph){state.photo=+t.dataset.ph}
+  else if(t.dataset.f){state.filt.has(t.dataset.f)?state.filt.delete(t.dataset.f):state.filt.add(t.dataset.f)}
+  else if(t.dataset.go){state.room=t.dataset.go;state.photo=0;state.filt.clear();state.tab='finder';try{location.hash='finder'}catch(_){}}
+  render();
+});
+document.addEventListener('input',e=>{
+  if(e.target.id!=='rsearch')return;
+  state.tab='rooms';
+  const v=e.target.value.replace(/\D/g,'').slice(0,4);state.q=v;state.miss=false;
+  if(!v){state.rno='';state.floor='01';state.photo=0;state.filt.clear();state.sub='upsell';state.exp={};try{scrollTo(0,0)}catch(_){}}
+  if(v){const p=v.padStart(4,'0');let hit=ROOMS[p]?p:null;if(!hit&&v.length<4){const m=Object.keys(ROOMS).filter(n=>n.endsWith(v));if(m.length===1)hit=m[0]}
+    if(hit){state.rno=hit;state.floor=hit.slice(0,2);state.photo=0;state.filt.clear();state.sub='upsell';state.exp={}}
+    else if(v.length>=3)state.miss=true}
+  render();
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){state.tab=h;render()}});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LOG=[],shared=false,pend=null,dbc=null;
+const LS='upsell-log-local';
+try{LOG=JSON.parse(localStorage.getItem(LS)||'[]')}catch(_){LOG=[]}
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const OUT={accepted:'Accepted',thinking:'Thinking about it',declined:'Declined'};
+function stats(list){const o=list.length,a=list.filter(x=>x.out==='accepted');return{o,a:a.length,rate:o?Math.round(a.length/o*100):0,val:a.reduce((s,x)=>s+(+x.supp||0),0)}}
+function inPeriod(per){const now=Date.now(),t0=dayKey(now);return LOG.filter(x=>per==='all'||(per==='today'?dayKey(x.ts)===t0:now-x.ts<7*864e5)).sort((a,b)=>b.ts-a.ts)}
+const nm=c=>short[c]||c;
+const tm=t=>new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function renderRail(){
+  const L=inPeriod('today'),s=stats(L);
+  $('#rp').innerHTML=`<h2>Today</h2><p class="rsub">${new Date().toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}</p>
+  <div class="tiles"><div class="tile"><b>${s.o}</b><span>Offers made</span></div><div class="tile ok"><b>${s.a}</b><span>Accepted</span></div><div class="tile"><b>${s.rate}%</b><span>Acceptance</span></div><div class="tile ok"><b>${s.val.toLocaleString('en-US')}</b><span>Supplement value</span></div></div>
+  <h3>Latest offers</h3><ul class="feed">${L.length?L.slice(0,5).map(x=>`<li><b>${x.room?'Room '+esc(x.room):'No room'} · ${esc(x.from)} → ${esc(x.to)}</b><span class="o ${esc(x.out)}">${esc(OUT[x.out]||x.out)}</span><span class="mu">${esc(x.agent||'Team')} · ${tm(x.ts)}</span></li>`).join(''):'<li><span class="none">No offers logged yet today. Use “Log this offer” on any upsell card.</span></li>'}</ul>
+  <button class="viewall" data-tab="log">Open the log</button>${shared?'':'<p class="loc">Team sharing is off here. This log is saved on this device only.</p>'}`;
+}
+function summaryText(per){const L=inPeriod(per),s=stats(L);const by={};L.forEach(x=>{const k=x.agent||'Team';(by[k]=by[k]||[]).push(x)});
+  return `Upsell summary (${per==='today'?'today':per==='week'?'last 7 days':'all time'})\nOffers: ${s.o} · Accepted: ${s.a} (${s.rate}%) · Supplement value: ${s.val.toLocaleString('en-US')}\n`+Object.entries(by).map(([k,v])=>{const t=stats(v);return `${k}: ${t.o} offers, ${t.a} accepted, ${t.val.toLocaleString('en-US')}`}).join('\n')}
+function renderLog(){
+  const per=state.per,L=inPeriod(per),s=stats(L);const by={};L.forEach(x=>{const k=x.agent||'Team';(by[k]=by[k]||[]).push(x)});
+  const lb=Object.entries(by).map(([k,v])=>[k,stats(v)]).sort((a,b)=>b[1].val-a[1].val||b[1].a-a[1].a);
+  const P=[['today','Today'],['week','7 days'],['all','All']];
+  $('#view').innerHTML=`<div class="logv"><div class="logh"><h2>Upsell log</h2><div class="oc" role="group" aria-label="Period">${P.map(([k,l])=>`<button data-per="${k}" aria-pressed="${per===k}">${l}</button>`).join('')}<button class="chipo" data-sum="1">Copy summary</button></div></div>
+  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="tile"><b>${s.o}</b><span>Offers made</span></div><div class="tile ok"><b>${s.a}</b><span>Accepted</span></div><div class="tile"><b>${s.rate}%</b><span>Acceptance</span></div><div class="tile ok"><b>${s.val.toLocaleString('en-US')}</b><span>Supplement value (matrix amounts)</span></div></div>
+  <div class="logg"><div class="card"><h3>Offers</h3>${L.length?`<div class="tabw"><table><thead><tr><th>Time</th><th>Room</th><th>Upgrade</th><th>Supp.</th><th>Answer</th><th>By</th><th></th></tr></thead><tbody>${L.slice(0,200).map(x=>`<tr><td>${new Date(x.ts).toLocaleDateString([], {day:'numeric',month:'short'})} ${tm(x.ts)}</td><td>${esc(x.room||'–')}</td><td>${esc(x.from)} → ${esc(x.to)}${x.note?`<div class="mu">${esc(x.note)}</div>`:''}</td><td>${(+x.supp||0).toLocaleString('en-US')}</td><td><span class="o ${esc(x.out)}">${esc(OUT[x.out]||x.out)}</span></td><td>${esc(x.agent||'Team')}</td><td><button class="rm" data-del="${esc(x.id)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="elog">Nothing logged for this period. Open an upsell card and press “Log this offer”.</p>'}</div>
+  <div class="card"><h3>Team board</h3>${lb.length?`<ol class="lb">${lb.map(([k,t])=>`<li><b>${esc(k)}</b><b>${t.val.toLocaleString('en-US')}</b><small>${t.o} offers · ${t.a} accepted · ${t.rate}%</small></li>`).join('')}</ol>`:'<p class="elog" style="padding:0">No entries yet.</p>'}</div></div></div>`;
+}
+function openSheet(d){
+  const [from,to,supp,room]=d.split('|');let ag='';try{ag=localStorage.getItem('upsell-agent')||''}catch(_){}
+  pend={from,to,supp:+supp||0,out:'accepted'};
+  const sh=$('#sheet');sh.hidden=false;
+  sh.innerHTML=`<div class="shc" role="dialog" aria-modal="true" aria-labelledby="sht"><h2 id="sht">Log this offer</h2><div class="sumline"><b>${esc(from)} → ${esc(to)}</b> · ${esc(nm(to))} · ${fmt(pend.supp)}</div>
+  <label>Room number<input id="lg-room" inputmode="numeric" maxlength="4" value="${esc(room)}" placeholder="Optional"></label>
+  <div><div class="lbl">Guest answer</div><div class="oc" id="lg-out">${Object.entries(OUT).map(([k,l])=>`<button type="button" data-out="${k}" aria-pressed="${k==='accepted'}">${l}</button>`).join('')}</div></div>
+  <label>Your name<input id="lg-agent" maxlength="30" autocomplete="off" value="${esc(ag)}" placeholder="For the team board"></label>
+  <label>Note (optional)<textarea id="lg-note" maxlength="200" placeholder="e.g. couple on honeymoon"></textarea></label>
+  <div class="shb"><button class="btn" data-close="1">Cancel</button><button class="btn pri" data-save="1">Save to log</button></div></div>`;
+  setTimeout(()=>{const i=$('#lg-agent');if(i&&!i.value)i.focus();else{const b=$('#sheet .pri');b&&b.focus()}},30);
+}
+function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML='';pend=null}
+async function saveLog(){
+  if(!pend)return;const agent=$('#lg-agent').value.trim().slice(0,30);
+  const e={room:$('#lg-room').value.replace(/\D/g,'').slice(0,4),from:pend.from,to:pend.to,supp:pend.supp,out:pend.out,agent,note:$('#lg-note').value.trim().slice(0,200),ts:Date.now()};
+  try{localStorage.setItem('upsell-agent',agent)}catch(_){}
+  closeSheet();
+  try{
+    if(shared&&dbc){await dbc.collection('upsells').add(e);toast('Saved to the team log')}
+    else throw 0;
+  }catch(_){
+    if(shared){toast('Could not save to the team log. Try again.');return}
+    e.id='l'+e.ts;LOG.push(e);try{localStorage.setItem(LS,JSON.stringify(LOG))}catch(_){}toast('Saved on this device');render();
+  }
+}
+async function delLog(id){
+  if(shared&&dbc){try{await dbc.collection('upsells').doc(id).delete()}catch(_){toast('Could not remove')}}
+  else{LOG=LOG.filter(x=>x.id!==id);try{localStorage.setItem(LS,JSON.stringify(LOG))}catch(_){}render()}
+}
+function logClick(e){
+  const g=k=>e.target.closest('['+k+']');let t;
+  if(t=g('data-log')){openSheet(t.dataset.log);return true}
+  if(t=g('data-out')){pend.out=t.dataset.out;document.querySelectorAll('#lg-out button').forEach(b=>b.setAttribute('aria-pressed',b===t));return true}
+  if(g('data-close')||e.target.id==='sheet'){closeSheet();return true}
+  if(g('data-save')){saveLog();return true}
+  if(t=g('data-per')){state.per=t.dataset.per;render();return true}
+  if(t=g('data-del')){delLog(t.dataset.del);return true}
+  if(g('data-sum')){const x=summaryText(state.per);try{navigator.clipboard.writeText(x).then(()=>toast('Summary copied'),()=>toast('Copy not available'))}catch(_){toast('Copy not available')}return true}
+  return false}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+(async()=>{try{
+  const db=await claude.use('db');if(!db)return;dbc=db;
+  let to=setTimeout(()=>{},10000);
+  db.collection('upsells').onSnapshot(snap=>{clearTimeout(to);shared=true;LOG=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderRail();if(state.tab==='log')render()},()=>{});
+}catch(_){}})();
+render();
+</script>
+
+</body></html>
